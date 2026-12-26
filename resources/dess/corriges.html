@@ -1,0 +1,423 @@
+<html>
+<head>
+<title>Untitled Document</title>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+</head>
+
+<body bgcolor="#FFFFFF" text="#000000">
+<p align="center"><font size="+4"><u><b>Correction des exercices</b></u></font></p>
+<hr>
+<h3><u><a name="corr_exercice1"></a>Exercice 1 <a href="Exercices.html#exercice1" target="_self"><img src="Retour.gif" width="80" height="37" align="absmiddle" hspace="250" border="0"></a></u></h3>
+<blockquote> 
+  <p><tt>guest$ cd /home/bac/DESS/Exercices/<br>
+    guest$ ls<br>
+    Awk/ Recherche_donnees/ Sed/<br>
+    guest$ ls Recherche_donnees/<br>
+    texte_exo5<br>
+    guest$ ls Sed/<br>
+    ajout1* ajout2* inser* sed_script1 texte_exo7<br>
+    <br>
+    guest$ cd<br>
+    guest$ pwd<br>
+    /home/guest<br>
+    <br>
+    guest$ mkdir DESS<br>
+    guest$ cd DESS<br>
+    guest$ cp -r /home/bac/DESS/Exercices .<br>
+    <br>
+    guest$ ls<br>
+    Exercices/<br>
+    <br>
+    guest$ ls Exercices/<br>
+    Awk/ Recherche_donnees/ Sed/<br>
+    <br>
+    guest$ ls Exercices/Sed/<br>
+    ajout1* ajout2* inser* sed_script1 texte_exo7<br>
+    <br>
+    guest$ ls -la<br>
+    total 6<br>
+    drwxr-xr-x 3 guest users 2048 Mar 6 09:05 ./<br>
+    drwx------ 6 guest guest 2048 Mar 6 09:05 ../<br>
+    drwxr-xr-x 5 guest users 2048 Mar 6 09:05 Exercices/<br>
+    <br>
+    guest$ chmod o-rx Exercices/<br>
+    guest$ ls -la<br>
+    total 6<br>
+    drwxr-xr-x 3 guest users 2048 Mar 6 09:05 ./<br>
+    drwx------ 6 guest guest 2048 Mar 6 09:05 ../<br>
+    drwxr-x--- 5 guest users 2048 Mar 6 09:05 Exercices/</tt></p>
+</blockquote>
+<hr>
+<h3><u><a name="corr_exercice2"></a>Exercice 2<a href="Exercices.html#exercice2" target="_self"><img src="Retour.gif" width="80" height="37" align="absmiddle" hspace="250" border="0"></a></u></h3>
+<blockquote>
+  <p><tt>guest$ cd<br>
+    guest$ pwd<br>
+    /home/guest<br>
+    guest$ ls<br>
+    DESS/ Desktop/ tmp/<br>
+    <br>
+    guest$ tar zcvf Exercices.tgz DESS/Exercices<br>
+    DESS/Exercices/<br>
+    DESS/Exercices/Sed/<br>
+    DESS/Exercices/Sed/sed_script1<br>
+    DESS/Exercices/Sed/ajout1<br>
+    DESS/Exercices/Sed/ajout2<br>
+    DESS/Exercices/Sed/inser<br>
+    DESS/Exercices/Sed/texte_exo7<br>
+    DESS/Exercices/Awk/<br>
+    DESS/Exercices/Recherche_donnees/<br>
+    DESS/Exercices/Recherche_donnees/texte_exo5<br>
+    <br>
+    guest$ mkdir temp<br>
+    guest$ mv Exercices.tgz temp/<br>
+    guest$ cd temp/<br>
+    guest$ mv Exercices.tgz Exercices.tar.gz<br>
+    guest$ ls<br>
+    Exercices.tar.gz<br>
+    <br>
+    guest$ gunzip Exercices.tar.gz<br>
+    guest$ ls<br>
+    Exercices.tar</tt></p>
+  <p><tt><br>
+    guest$ tar xvf Exercices.tar<br>
+    DESS/Exercices/<br>
+    DESS/Exercices/Sed/<br>
+    DESS/Exercices/Sed/sed_script1<br>
+    DESS/Exercices/Sed/ajout1<br>
+    DESS/Exercices/Sed/ajout2<br>
+    DESS/Exercices/Sed/inser<br>
+    DESS/Exercices/Sed/texte_exo7<br>
+    DESS/Exercices/Awk/<br>
+    DESS/Exercices/Recherche_donnees/<br>
+    DESS/Exercices/Recherche_donnees/texte_exo5<br>
+    <br>
+    guest$ ls<br>
+    DESS/ Exercices.tar<br>
+    guest$ ls DESS/Exercices/<br>
+    Awk/ Recherche_donnees/ Sed/<br>
+    <br>
+    guest$ cd ..<br>
+    guest$ rm -rf temp/<br>
+    guest$ ls<br>
+    DESS/ Desktop/ tmp/</tt></p>
+</blockquote>
+<hr>
+<h3><a name="corr_exercice3"></a><u>Exercice 3<a href="Exercices.html#exercice3" target="_self"><img src="Retour.gif" width="80" height="37" align="absmiddle" hspace="250" border="0"></a></u></h3>
+<blockquote>
+  <p><tt>guest$ man sleep<br>
+    </tt> </p>
+  <p><tt>guest$ top</tt></p>
+</blockquote>
+<p></p>
+<p></p>
+<p></p>
+<p></p>
+<p></p>
+<p></p>
+<p></p>
+<p></p>
+<p></p>
+<p></p>
+<blockquote> 
+  <p><tt> 9:49am&nbsp;up&nbsp;1:23,&nbsp;3&nbsp;users,&nbsp;load&nbsp;average:&nbsp;0.00,&nbsp;0.00,&nbsp;0.00&nbsp;<br>
+    48&nbsp;processes:&nbsp;47&nbsp;sleeping,&nbsp;1&nbsp;running,&nbsp;0&nbsp;zombie,0&nbsp;stopped<br>
+    CPU states: 1.1% user, 0.3% system, 0.0% nice, 98.4%idle<br>
+    Mem:&nbsp;126836K&nbsp;av,&nbsp;84628K&nbsp;used,&nbsp;42208K&nbsp;free,&nbsp;0K&nbsp;shrd,&nbsp;3048K&nbsp;buff<br>
+    Swap: 128480K av, 0K used, 128480K free 50100K cached</tt></p>
+  <p><tt> PID&nbsp;USER&nbsp;PRI&nbsp;NI&nbsp;SIZE&nbsp;RSS&nbsp;SHARE&nbsp;STAT&nbsp;%CPU&nbsp;%MEM&nbsp;TIME&nbsp;COMMAND<br>
+    1331 guest 19 0 956 956 760 R 2.8 0.7 0:00 top<br>
+    1 root 8 0 528 528 460 S 0.0 0.4 0:03 init<br>
+    2 root 8 0 0 0 0 SW 0.0 0.0 0:00 keventd<br>
+    3 root 9 0 0 0 0 SW 0.0 0.0 0:00 kapm-idled<br>
+    4 root 9 0 0 0 0 SW 0.0 0.0 0:00 kswapd<br>
+    5 root 9 0 0 0 0 SW 0.0 0.0 0:00 kreclaimd<br>
+    6 root 9 0 0 0 0 SW 0.0 0.0 0:00 bdflush<br>
+    7 root 9 0 0 0 0 SW 0.0 0.0 0:00 kupdated<br>
+    467 root 8 0 0 0 0 SW 0.0 0.0 0:00 eth0<br>
+    522 root 9 0 612 612 504 S 0.0 0.4 0:00 syslogd<br>
+    531 root 9 0 1092 1092 452 S 0.0 0.8 0:00 klogd<br>
+    559 root 8 0 992 992 792 S 0.0 0.7 0:00 xinetd<br>
+    571 root 9 0 588 588 500 S 0.0 0.4 0:00 lpd<br>
+    656 root 9 0 492 492 428 S 0.0 0.3 0:00 gpm<br>
+    689 nobody 8 0 1020 1020 812 S 0.0 0.8 0:00 proftpd<br>
+    701 root 8 0 704 704 608 S 0.0 0.5 0:00 crond<br>
+    714 xfs 9 0 4124 4124 1096 S 0.0 3.2 0:01 xfs<br>
+    751 root 9 0 448 448 384 S 0.0 0.3 0:00 mingetty<br>
+    <br>
+    guest$ ps aux<br>
+    USER PID %CPU %MEM VSZ RSS TTY STAT START TIME COMMAND<br>
+    root 1 0.0 0.4 1356 528 ? S 08:26 0:03 init [3]<br>
+    root 2 0.0 0.0 0 0 ? SW 08:26 0:00 [keventd]<br>
+    root 3 0.0 0.0 0 0 ? SW 08:26 0:00 [kapm-idled]<br>
+    root 4 0.0 0.0 0 0 ? SW 08:26 0:00 [kswapd]<br>
+    root 5 0.0 0.0 0 0 ? SW 08:26 0:00 [kreclaimd]<br>
+    root 6 0.0 0.0 0 0 ? SW 08:26 0:00 [bdflush]<br>
+    root 7 0.0 0.0 0 0 ? SW 08:26 0:00 [kupdated]<br>
+    ... <br>
+    guest 1220 0.0 1.1 2376 1420 pts/3 R 08:39 0:00 -bash<br>
+    guest 1330 0.0 0.3 1376 412 pts/3 S 09:49 0:00 sleep 2h<br>
+    guest 1332 0.0 0.6 2648 800 pts/3 R 09:49 0:00 ps aux<br>
+    <br>
+    guest$ ps aux | grep sleep<br>
+    guest 1330 0.0 0.3 1376 412 pts/3 S 09:49 0:00 sleep 2h<br>
+    <br>
+    guest$ kill -15 1330<br>
+    guest$<br>
+    [1]+ Terminated sleep 2h<br>
+    guest$ ps aux | grep sleep<br>
+    <br>
+    guest$ export PS1=&quot;toto\\$ &quot;<br>
+    toto$<br>
+    toto$ export PS1=&quot;guest\\$ &quot;<br>
+    guest$ </tt></p>
+</blockquote>
+<hr>
+<h3><u><a name="corr_exercice4"></a>Exercice 4 <a href="Exercices.html#exercice4" target="_self"><img src="Retour.gif" width="80" height="37" align="absmiddle" hspace="250" border="0"></a></u></h3>
+<blockquote>
+  <p><tt>guest$ grep 'free' /usr/share/dict/words<br>
+    carefree<br>
+    free<br>
+    freed<br>
+    freedom<br>
+    freedoms<br>
+    freeing<br>
+    freeings<br>
+    freely<br>
+    freeman<br>
+    freeness<br>
+    freer<br>
+    frees<br>
+    freest<br>
+    freestyle<br>
+    freeway<br>
+    freewheel<br>
+    freeze<br>
+    freezer<br>
+    freezers<br>
+    freezes<br>
+    freezing<br>
+    guest$ grep -c 'free' /usr/share/dict/words<br>
+    21<br>
+    guest$ grep -ci 'free' /usr/share/dict/words<br>
+    27<br>
+    <br>
+    guest$ cd tmp<br>
+    guest$ grep 'free' /usr/share/dict/words &gt; freem<br>
+    guest$ grep -i 'free' /usr/share/dict/words &gt; freemM<br>
+    guest$ diff freem freemM<br>
+    3a4<br>
+    &gt; Freedman<br>
+    9a11,13<br>
+    &gt; Freemason<br>
+    &gt; Freemasonry<br>
+    &gt; Freemasons<br>
+    10a15<br>
+    &gt; Freeport<br>
+    14a20<br>
+    &gt; Freetown</tt></p>
+  <p><font color="#808080">Ce r&eacute;sultat est exprim&eacute; dans un style 
+    proche de celui de <a href="sed.html">sed</a> et se li<tt>t :</tt></font></p>
+  <ul>
+    <li><font color="#808080">ajouter apr&egrave;s la ligne 3 du fichier <tt>freem</tt> 
+      (append) la ligne 4 du fichier <tt>freemM</tt>, c'est-&agrave;-dire :<tt><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;Freedman </tt></font></li>
+    <li><font color="#808080">ajouter apr&egrave;s la ligne 9 de <tt>freem</tt> 
+      les ligne 11 &agrave; 13 de <tt>freemM</tt> :<tt><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;Freemason<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;Freemasonry<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;Freemasons<br>
+      </tt></font></li>
+    <li><font color="#808080"><tt>etc ...</tt></font><tt><br>
+      </tt></li>
+  </ul>
+  <p><tt>guest$ rm freem*<br>
+    rm: remove `freem'? y<br>
+    rm: remove `freemM'? y<br>
+    <br>
+    guest$ grep -wic 'free' /usr/share/dict/words<br>
+    1</tt></p>
+</blockquote>
+<hr>
+<h3><u><a name="corr_exercice5"></a>Exercice 5<a href="Exercices.html#exercice5" target="_self"><img src="Retour.gif" width="80" height="37" align="absmiddle" hspace="250" border="0"></a></u></h3>
+<blockquote>
+  <p><tt><font color="#808080">guest$ cat texte_exo5<br>
+    Pour passer une xterm du langage francais au langage anglais,<br>
+    il faut desalouer les variables suivantes :<br>
+    LANG<br>
+    LANGUAGE<br>
+    guest$ cat texte_exo5<br>
+    Pour passer une xterm du langage francais au langage anglais,<br>
+    il faut desalouer les variables suivantes :<br>
+    LANG<br>
+    LANGUAGE<br>
+    LC_COLLATE<br>
+    LC_TYPE<br>
+    LC_CTYPE<br>
+    LC_MESSAGES<br>
+    LC_MONETARY<br>
+    LC_NUMERIC<br>
+    LC_TIME<br>
+    pour cela, il est possible de mettre dans un fichier une succession<br>
+    de commandes unset suivies de chaque variable. </font></tt> </p>
+  <p><font color="#808080"><tt>En fait, les variables LANG et LANGUAGE definissent 
+    la langue utilisee<br>
+    dans la xterm (la traduction d'une langue a l'autre est assuree par une<br>
+    librairie appelee &quot;local&quot;), et toutes les autres variables LC_... 
+    signifient<br>
+    LoCal ... Ainsi LC_NUMERIC est la variables qui indique le format utilise<br>
+    pour ecrire les chiffres dans le pays en question.</tt></font></p>
+  <p><font color="#808080"><tt>Apres avoir rendu ce fichier executable, il suffit 
+    alors de le sourcer.</tt></font><br>
+  </p>
+  <p><tt>guest$ grep '\&lt;L' texte_exo5<br>
+    LANG<br>
+    LANGUAGE<br>
+    LC_COLLATE<br>
+    LC_TYPE<br>
+    LC_CTYPE<br>
+    LC_MESSAGES<br>
+    LC_MONETARY<br>
+    LC_NUMERIC<br>
+    LC_TIME<br>
+    En&nbsp;fait,&nbsp;les&nbsp;variables&nbsp;LANG&nbsp;et&nbsp;LANGUAGE&nbsp;definissent&nbsp;la&nbsp;langue&nbsp;utilisee<br>
+    librairie&nbsp;appelee&nbsp;&quot;local&quot;),&nbsp;et&nbsp;toutes&nbsp;les&nbsp;autres&nbsp;variables&nbsp;LC_...&nbsp;signifient&nbsp;<br>
+    </tt><tt>LoCal&nbsp;...&nbsp;Ainsi&nbsp;LC_NUMERIC&nbsp;est&nbsp;la&nbsp;variables&nbsp;qui&nbsp;indique&nbsp;le&nbsp;format&nbsp;utilise</tt> 
+  </p>
+  <p><tt>guest$ grep '^L[^ \t]*$' texte_exo5<br>
+    LANG<br>
+    LANGUAGE<br>
+    LC_COLLATE<br>
+    LC_TYPE<br>
+    LC_CTYPE<br>
+    LC_MESSAGES<br>
+    LC_MONETARY<br>
+    LC_NUMERIC<br>
+    LC_TIME</tt></p>
+  <p><tt>guest$ grep '[A-Z][a-zA-Z]*[A_Z]' texte_exo5<br>
+    LANG<br>
+    LANGUAGE<br>
+    LC_COLLATE<br>
+    LC_TYPE<br>
+    LC_CTYPE<br>
+    LC_MESSAGES<br>
+    LC_MONETARY<br>
+    LC_NUMERIC<br>
+    LC_TIME<br>
+    En fait, les variables LANG et LANGUAGE definissent la langue utilisee<br>
+    librairie appelee &quot;local&quot;), et toutes les autres variables LC_... 
+    signifient<br>
+    LoCal ... Ainsi LC_NUMERIC est la variables qui indique le format utilise</tt></p>
+  <p><font color="#808080">Des mots comme '<tt>Enfin</tt>' ... sont rejet&eacute;s 
+    par une telle expression r&eacute;guli&egrave;re</font></p>
+  <p><tt>guest$ grep '\([A-Z]\)[a-zA-Z]*\1' texte_exo5<br>
+    LANGUAGE<br>
+    LC_COLLATE<br>
+    LC_MESSAGES<br>
+    En fait, les variables LANG et LANGUAGE definissent la langue utilisee</tt></p>
+</blockquote>
+<hr>
+<h3><u><a name="corr_exercice6"></a>Exercice 6<a href="Exercices.html#exercice6" target="_self"><img src="Retour.gif" width="80" height="37" align="absmiddle" hspace="250" border="0"></a></u></h3>
+<blockquote>
+  <p>L'expression r&eacute;guli&egrave;re :</p>
+  <blockquote>
+    <p><tt>'s/\([a-zA-Z]*\(\[[a-zA-Z]*\]\)*\)*/'</tt></p>
+  </blockquote>
+  <p>correspond&nbsp;au&nbsp;premier&nbsp;type&nbsp;d'expression&nbsp;reconnu.&nbsp;Voici&nbsp;quelques&nbsp;exemples&nbsp;de&nbsp;tests&nbsp;:</p>
+  <p><tt>guest$&nbsp;echo&nbsp;&quot;s/a[ef]/&quot;&nbsp;|&nbsp;grep&nbsp;'s/\([a&#150;zA&#150;Z]*\(\[[a&#150;zA&#150;Z]*\]\)*\)*/'</tt></p>
+  <p><tt>s/a[ef]/<br>
+    guest$&nbsp;echo&nbsp;&quot;s/a[ef]]/&quot;&nbsp;|&nbsp;grep&nbsp;'s/\([a&#150;zA&#150;Z]*\(\[[a&#150;zA&#150;Z]*\]\)*\)*/</tt></p>
+  <p><tt>guest$&nbsp;echo&nbsp;&quot;s/a[ef][aAe]/&quot;&nbsp;|&nbsp;grep&nbsp;'s/\([a&#150;zA&#150;Z]*\(\[[a&#150;zA&#150;Z]*\]\)*\)*/'</tt></p>
+  <p><tt>s/a[ef][aAe]/<br>
+    guest$&nbsp;echo&nbsp;&quot;s/a[ef]c[aAe]/&quot;&nbsp;|&nbsp;grep&nbsp;'s/\([a&#150;zA&#150;Z]*\(\[[a&#150;zA&#150;Z]*\]\)*\)*/'</tt></p>
+  <p><tt>s/a[ef]c[aAe]/<br>
+    guest$&nbsp;echo&nbsp;&quot;s/a[ef]c[[aAe]/&quot;&nbsp;|&nbsp;grep&nbsp;'s/\([a&#150;zA&#150;Z]*\(\[[a&#150;zA&#150;Z]*\]\)*\)*/'</tt></p>
+  <p>L'expression r&eacute;guli&egrave;re :</p>
+  <blockquote>
+    <p><tt>'y/[a-zA-Z]*/[a-zA-Z]*/'</tt></p>
+  </blockquote>
+  <p>correspond au second type d'expression reconnu. Quelques tests :</p>
+  <blockquote>
+    <p><tt>guest$&nbsp;echo&nbsp;&quot;y/toto/tata/&quot;&nbsp;|&nbsp;grep&nbsp;'y/[a&#150;zA&#150;Z]*/[a&#150;zA&#150;Z]*/'</tt></p>
+    <p><tt>y/toto/tata/<br>
+      guest$&nbsp;echo&nbsp;&quot;y/toto/tata&quot;&nbsp;|&nbsp;grep&nbsp;'y/[a&#150;zA&#150;Z]*/[a&#150;zA&#150;Z]*/'</tt></p>
+  </blockquote>
+  <p>Pour savoir quelles sont les lignes qui ne sont pas d'une des deux formes 
+    suivantes, avec la commande <tt>grep</tt>, on peut utiliser l'option '<tt>-v</tt>' 
+    de la mani&egrave;re suivante :</p>
+  <p><tt>guest$ cat texte_exo6<br>
+    s/[abc]aA[cC]/toto/<br>
+    y/abc/ABC/</tt></p>
+  <p><tt>guest$ cat texte_exo6bis<br>
+    s/[abc]aA[cC]/toto/<br>
+    y/abc/ABC</tt></p>
+  <p><tt>guest$ grep -v 's/\([a-zA-Z]*\(\[[a-zA-Z]*\]\)*\)*/' texte_exo6 | grep 
+    -v 'y/[<br>
+    a-zA-Z]*/[a-zA-Z]*/'</tt></p>
+  <p><tt>guest$ grep -v 's/\([a-zA-Z]*\(\[[a-zA-Z]*\]\)*\)*/' texte_exo6bis | 
+    grep -v '<br>
+    y/[a-zA-Z]*/[a-zA-Z]*/'<br>
+    y/abc/ABC</tt></p>
+</blockquote>
+<hr>
+<h3><u><a name="corr_exercice7"></a>Exercice 7<a href="Exercices.html#exercice4" target="_self"><img src="Retour.gif" width="80" height="37" align="absmiddle" hspace="250" border="0"></a></u></h3>
+<blockquote>
+  <p><tt>guest$ sed -e 's/^[-a-zA-Z]* [-a-zA-Z]*$/X/' texte_exo7<br>
+    X<br>
+    X<br>
+    X<br>
+    X<br>
+    Le Caire Le Caire<br>
+    X</tt></p>
+  <p><tt>guest$ cat sed_script2<br>
+    #! /bin/sed -f</tt></p>
+  <p><tt>/\(\&lt;[-a-zA-Z]*\) [-a-zA-Z ]*\1/c\<br>
+    X</tt></p>
+  <p><tt>guest$ ./sed_script2 texte_exo7<br>
+    X<br>
+    X<br>
+    tokyo Tokyo<br>
+    X<br>
+    X<br>
+    X</tt></p>
+  <p><tt>guest$ cat sed_script3<br>
+    #! /bin/sed -f</tt></p>
+  <p><tt>/Tokyo/a\<br>
+    Mexico Mexico\<br>
+    Singapour<br>
+    guest$ ./sed_script3 texte_exo7 &gt; texte_exo7bis<br>
+    guest$ cat texte_exo7bis<br>
+    Paris Paris<br>
+    New-York New-York<br>
+    tokyo Tokyo<br>
+    Mexico Mexico<br>
+    Singapour<br>
+    londre londre<br>
+    Le Caire Le Caire<br>
+    BANGKOK BANGKOK</tt></p>
+  <p><tt>guest$ sed -e 's/\(\&lt;[-a-zA-Z ]*\) \1$/\1/' texte_exo7bis<br>
+    Paris<br>
+    New-York<br>
+    tokyo Tokyo<br>
+    Mexico<br>
+    Singapour<br>
+    londre<br>
+    Le Caire<br>
+    BANGKOK</tt></p>
+  <p><tt>guest$ cat sed_script4<br>
+    #!/bin/sed -f</tt></p>
+  <p><tt>3c\<br>
+    Rio<br>
+    <br>
+    guest$ ./sed_script4 texte_exo7bis<br>
+    Paris Paris<br>
+    New-York New-York<br>
+    Rio<br>
+    Mexico Mexico<br>
+    Singapour<br>
+    londre londre<br>
+    Le Caire Le Caire<br>
+    BANGKOK BANGKOK</tt></p>
+</blockquote>
+<p>&nbsp;</p>
+</body>
+</html>

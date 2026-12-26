@@ -1,0 +1,189 @@
+<html>
+<head>
+<title>Untitled Document</title>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<script language="JavaScript">
+<!--
+
+
+<!--
+function MM_reloadPage(init) {  //reloads the window if Nav4 resized
+  if (init==true) with (navigator) {if ((appName=="Netscape")&&(parseInt(appVersion)==4)) {
+    document.MM_pgW=innerWidth; document.MM_pgH=innerHeight; onresize=MM_reloadPage; }}
+  else if (innerWidth!=document.MM_pgW || innerHeight!=document.MM_pgH) location.reload();
+}
+MM_reloadPage(true);
+// -->
+//-->
+</script>
+</head>
+
+<body bgcolor="#FFFFFF" text="#000000">
+<div align="center"><u><b><font size="+4">Exercices </font></b></u> </div>
+<hr>
+<h3><u><a name="exercice1"></a>Exercice 1</u> - le shell</h3>
+<ol>
+  <li>Allez dans le r&eacute;pertoire '<tt>/home/bac/DESS/Exercices</tt>'</li>
+  <li>Listez tous les fichiers contenus dans ce r&eacute;pertoire</li>
+  <li>Allez dans votre r&eacute;pertoire de base (home directory)</li>
+  <li>Cr&eacute;ez un r&eacute;pertoire <tt>DESS</tt></li>
+  <li>Copiez tout le r&eacute;pertoire '<tt>/home/bac/DESS/Exercices</tt>' dans 
+    ce r&eacute;pertoire <tt>DESS</tt></li>
+  <li>Quelles sont les permissions du r&eacute;pertoire <tt>Exercices</tt> que 
+    vous venez de copier ?</li>
+  <li>Modifier ces permissions pour en autoriser l'acc&egrave;s au groupe et en 
+    interdire l'acc&egrave;s au reste du monde.</li>
+</ol>
+<p><a href="Corriges.html#corr_exercice1" target="_self"><img src="bouton.gif" width="70" height="29" border="0"></a></p>
+<hr>
+<h3><u><a name="exercice2"></a>Exercice 2</u> - manipulation de fichiers et d'archives 
+  en shell</h3>
+<p>Dans cet exercice, nous allons manipuler les commandes cp, mv, tar, gzip ... 
+  Dans toute la suite, nous supposerons que votre login est <tt>guest</tt>, et 
+  donc, que votre r&eacute;pertoire de base est '<tt>/home/guest</tt>'.</p>
+<ol>
+  <li>Allez dans votre r&eacute;pertoire de base. Dans l'exercice pr&eacute;c&eacute;dent, 
+    vous avez d&ucirc; y copier le r&eacute;pertoire '<tt>/home/bac/DESS/Exercices</tt>'. 
+    Cr&eacute;ez une archive compress&eacute;e de tout ce r&eacute;pertoire nomm&eacute;e 
+    <tt>Exercices.tgz</tt>.</li>
+  <li>Cr&eacute;ez, dans votre r&eacute;pertoire de base, un r&eacute;pertoire 
+    appel&eacute; <tt>temp</tt> (pour temporary).</li>
+  <li>D&eacute;placez le fichier <tt>Exercices.tgz</tt> vers le r&eacute;pertoire 
+    <tt>tmp</tt>. </li>
+  <li>Renommez le fichier <tt>Exercices.tgz</tt> en <tt>Exercices.tar.gz</tt>.</li>
+  <li>D&eacute;compressez le fichier <tt>Exercices.tar.gz</tt> ainsi obtenu. Quels 
+    sont alors les fichiers pr&eacute;sents dans le r&eacute;pertoire <tt>temp</tt> 
+    ?</li>
+  <li>Ouvrez (extrayez) l'archive <tt>Exercices.tar</tt></li>
+  <li>Puis, comme tout ceci n'&eacute;tait qu'un exercice, effacez le r&eacute;pertoire 
+    <tt>temp</tt> ...</li>
+</ol>
+<p><a href="Corriges.html#corr_exercice2" target="_self"><img src="bouton.gif" width="70" height="29" border="0"></a></p>
+<hr>
+<h3><u><a name="exercice3"></a>Exercice 3</u> - autres commandes shell</h3>
+<p>Le but de ce dernier exercice sur le shell est d'utiliser un petit &quot;remix&quot; 
+  de toutes les commandes rencontr&eacute;es pour faire face &agrave; des situations 
+  courantes.</p>
+<ol>
+  <li>Que fait la commande shell <tt>sleep</tt> ?</li>
+  <li>Utiliser cette commande pour cr&eacute;er un processus qui dormira pendant 
+    2 heures (en t&acirc;che de fond si possible ...).</li>
+  <li>Maintenant, essayez de voir ce processus qui est en train de s'ex&eacute;cuter 
+    (pour cela, essayez <tt>top</tt>, <tt>ps</tt> ...)</li>
+  <li>Un peu trop de processus qui s'ex&eacute;cutent en m&ecirc;me temps ? Essayez 
+    de ne garder dans les sorties de <tt>ps</tt> que la ligne qui contient votre 
+    processus <tt>sleep</tt>.</li>
+  <li>Tuez (arr&ecirc;tez) ce processus (de la mani&egrave;re la plus douce possible 
+    ...)<br>
+    <br>
+  </li>
+  <li>Question qui n'a rien a voir : que fait la commande (&agrave; tester puis 
+    &agrave; comprendre) <br>
+    <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;export PS1=&quot;toto\\$ 
+    &quot;</tt></li>
+</ol>
+<p><a href="Corriges.html#corr_exercice3" target="_self"><img src="bouton.gif" width="70" height="29" border="0"></a></p>
+<hr>
+<h3><u><a name="exercice4"></a>Exercice 4</u> - rechercher et compter des cha&icirc;nes 
+  de caract&egrave;res</h3>
+<p>Le but de cet exercice est de donner une certaine pratique de la recherche 
+  simple de cha&icirc;nes de caract&egrave;res. Dans tout cet exercice, nous manipulerons 
+  le fichier <tt>'/usr/share/dict/words'</tt> qui est le dictionnaire de base 
+  d'Unix.</p>
+<ol>
+  <li>Rechercher toutes les lignes de <tt>'/usr/share/dict/words' </tt>contenant 
+    la cha&icirc;ne '<tt>free</tt>'.</li>
+  <li>Combien y en a-t-il ? (il n'est pas forc&eacute;ment n&eacute;cessaire de 
+    les compter &agrave; l'&eacute;cran ...).</li>
+  <li>Combien de lignes de <tt>'/usr/share/dict/words'</tt> contiennent la cha&icirc;ne 
+    '<tt>free</tt>' &eacute;crite en majuscules ou en minuscules ?</li>
+  <li>Quelles sont les lignes de <tt>'/usr/share/dict/words'</tt> contenant la 
+    cha&icirc;ne '<tt>free</tt>' &eacute;crite avec au moins une majuscule ?</li>
+  <li>Combien de lignes de <tt>'/usr/share/dict/words'</tt> contiennent le mot 
+    '<tt>free</tt>' (en majuscules, en majuscules ou minuscules) ?</li>
+</ol>
+<p><a href="Corriges.html#corr_exercice4" target="_self"><img src="bouton.gif" width="70" height="29" border="0"></a></p>
+<hr>
+<h3><u><a name="exercice5"></a>Exercice 5</u> : expressions r&eacute;guli&egrave;res 
+  et grep</h3>
+<p>Pour cet exercice, nous utiliserons le fichier <tt>texte_exo5</tt> que vous 
+  avez copi&eacute; dans le r&eacute;pertoire '<tt>/home/guest/DESS/Exercices/Recherche_donnees</tt>'.</p>
+<ol>
+  <li>Affichez le contenu du fichier '<tt>texte_exo5</tt>'.</li>
+  <li>Dans ce fichier, recherchez toutes les lignes contenant un mot commen&ccedil;ant 
+    par '<tt>L</tt>'.</li>
+  <li>Comme vous pouvez le constater, le fichier contient des noms de variables 
+    commen&ccedil;ant tous par un '<tt>L</tt>' : on souhaiterait ne garder que 
+    les lignes constitu&eacute;es d'exactement un mot commen&ccedil;ant par un 
+    '<tt>L</tt>'.</li>
+  <li>Recherchez tous les mots contenant au moins deux majuscules.</li>
+  <li>Enfin, recherchez tous les mots contenant deux fois la m&ecirc;me majuscule.</li>
+</ol>
+<p><a href="Corriges.html#corr_exercice5" target="_self"><img src="bouton.gif" width="70" height="29" border="0"></a></p>
+<hr>
+<h3><u><a name="exercice6"></a><font color="#D70000">Exercice 6</font></u><font color="#D70000"> 
+  (difficile)</font> : reconna&icirc;tre un langage avec des expressions r&eacute;guli&egrave;res</h3>
+<p>Dans cet exercice, nous allons voir comment reconna&icirc;tre un mini-langage 
+  sed gr&acirc;ce &agrave; des expressions r&eacute;guli&egrave;res. L'id&eacute;e 
+  est qu'un fichier sera un script valide pour notre &quot;mini-sed&quot; s'il 
+  est constitu&eacute; d'une succession de commandes bien form&eacute;es. Les 
+  commandes bien form&eacute;es peuvent &ecirc;tre de l'une des formes suivantes 
+  :</p>
+<ul>
+  <li><tt>s/expr1/expr2/&nbsp;&nbsp;</tt>o&ugrave; <tt>expr1</tt> est une expression 
+    constitu&eacute;e de listes de caract&egrave;res ainsi que d'expressions de 
+    la forme '<tt>[list_car]</tt>' o&ugrave; <tt>list_car</tt> est une liste de 
+    caract&egrave;res et <tt>expr2</tt> est une liste de caract&egrave;res.</li>
+  <li><tt>y/list1/list2/</tt> o&ugrave; <tt>list1</tt> et <tt>list2</tt> sont 
+    des listes de caract&egrave;res.</li>
+</ul>
+<p>On souhaite que tout fichier de cette forme soit &quot;accept&eacute;&quot;. 
+  Ainsi, le fichier suivant est correctement constitu&eacute; :</p>
+<blockquote>
+  <p><tt>guest$ cat texte_exo6<br>
+    s/[abc]aA[cC]/toto/<br>
+    y/abc/ABC/</tt></p>
+</blockquote>
+<p>Mais un fichier contenant :</p>
+<blockquote>
+  <p><tt>y/abc/ABC</tt></p>
+</blockquote>
+<p>devrait &ecirc;tre refus&eacute; (il manque un '<tt>\</tt>').</p>
+<ol>
+  <li>Recherchez les lignes contenant une expression de la premi&egrave;re forme. 
+    (Ne pas oublier que l'on peut imbriquer les expressions de la forme '<tt>\(...\)</tt>').<br>
+    Testez votre expression sur <tt>&quot;s/a[ef]/&quot;</tt>, <tt>&quot;s/a[ef]]/&quot;</tt>, 
+    <tt>&quot;s/a[ef][gh]/&quot;</tt> ... <br>
+  </li>
+  <li>Rechercher les lignes contenant une expression de la seconde forme. De m&ecirc;me 
+    que pr&eacute;c&eacute;demment, trouver des exemples de tests.</li>
+  <li>Etant donn&eacute; un fichier, comment v&eacute;rifier que toutes les lignes 
+    de ce fichier sont de la premi&egrave;re ou de la seconde forme ?</li>
+</ol>
+<p><a href="Corriges.html#corr_exercice6" target="_self"><img src="bouton.gif" width="70" height="29" border="0"></a></p>
+<hr>
+<h3><a name="exercice7"></a><u>Exercice 7</u> : sed &eacute;l&eacute;mentaire</h3>
+<p>Dans cet exercice, nous allons effectuer des manipulation simples gr&acirc;ce 
+  &agrave; <tt>sed</tt> sur le fichier <tt>texte_exo7</tt>. </p>
+<ol>
+  <li>Remplacer les lignes qui contiennent exactement deux mots commen&ccedil;ant 
+    par une majuscule par 'X'.</li>
+  <li>Remplacer les lignes contenant deux fois le m&ecirc;me mot par 'X'.</li>
+  <li>Ajouter apr&egrave;s 'Tokyo' les lignes &quot;<tt>Mexico Mexico</tt>&quot; 
+    et &quot;<tt>Singapour</tt>&quot; et enregistrer dans le fichier texte_exo7bis.</li>
+  <li>Pour chaque ligne de <tt>texte_exo7bis</tt> constitu&eacute;e d'exactement 
+    deux occurrence d'un m&ecirc;me mot, ne garder que la premi&egrave;re.</li>
+  <li>Remplacer la troisi&egrave;me ligne par &quot;<tt>Rio</tt>&quot;.</li>
+</ol>
+<p><a href="Corriges.html#corr_exercice7" target="_self"><img src="bouton.gif" width="70" height="29" border="0"></a></p>
+<hr>
+<h3><u><a name="exercice8"></a>Exercice 8</u> : convertir des fichiers html en 
+  fichiers texte</h3>
+<p>Dans cet exercice, nous allons voir comment utiliser la commande <tt>awk</tt> 
+  pour extraire et reformater une partie de l'information contenue dans une page 
+  html. Pour cela, nous travaillerons &agrave; partir du fichier <tt>texte1.html</tt>. 
+</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+</body>
+</html>

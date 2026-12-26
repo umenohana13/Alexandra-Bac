@@ -1,0 +1,648 @@
+<html>
+<head>
+<title>Untitled Document</title>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+</head>
+
+<body bgcolor="#FFFFFF" text="#000000">
+
+<p align="center"><font size="+4"><b><u>La commande awk</u></b></font></p>
+<hr>
+<p>Nous savons maintenant comment :</p>
+<ul>
+  <li>rechercher des cha&icirc;nes de caract&egrave;res ou des expressions r&eacute;guli&egrave;res 
+    (commande grep),</li>
+  <li>parcourir un fichier &agrave; la recherche de certains motifs puis le modifier 
+    en cons&eacute;quence (commande sed).</li>
+</ul>
+<p>Nous allons maintenant aborder la commande <b>awk</b> qui va &ecirc;tre utilis&eacute;e 
+  pour <b>traiter des fichiers contenant des tableaux</b>.</p>
+<hr>
+<a name="awk_bases"></a>
+<table width="75%" border="1" align="center">
+  <tr> 
+    <td bgcolor="#EEEEEE"> 
+      <h1 align="center">Les commandes de base</h1>
+    </td>
+  </tr>
+</table>
+<hr>
+<p>Dans une grande partie de ce chapitre, nous travaillerons &agrave; partir de 
+  l'exemple suivant :</p>
+<blockquote> 
+  <p><tt>bash$ cat exemple_awk<br>
+    Mathematiques &nbsp;&nbsp;100 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;50 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;73<br>
+    Physique &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;97 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;43 
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;121<br>
+    Economie &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;89 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;23 
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;65<br>
+    Japonais &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;17 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7 
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3</tt><br>
+  </p>
+</blockquote>
+<p>La premi&egrave;re commande awk que nous rencontrerons est la suivante :</p>
+<blockquote> 
+  <p><tt>bash$ awk '{print $1}' exemple_awk<br>
+    Mathematiques<br>
+    Physique<br>
+    Economie<br>
+    Japonais</tt></p>
+</blockquote>
+<p> Par '<tt>$1</tt>', on d&eacute;signe la premi&egrave;re colonne du tableau, 
+  et gr&acirc;ce &agrave; la commande <tt>print</tt>, on affiche cette colonne.</p>
+<p>On notera que les <b>actions awk</b> sont toujours encadr&eacute;es par des 
+  <b>accolades</b> '<tt>{</tt>...<tt>}</tt>'. </p>
+<p>D'une mani&egrave;re g&eacute;n&eacute;rale, awk pourra effectuer des tests 
+  sur les valeurs de la mani&egrave;re suivante :</p>
+<blockquote>
+  <p><tt>bash$ awk '$2&gt;20 {print $1}' exemple_awk<br>
+    Mathematiques<br>
+    Physique<br>
+    Economie</tt></p>
+</blockquote>
+<p>Seules les lignes dont la deuxi&egrave;me colonne est sup&eacute;rieure &agrave; 
+  20 subiront l'action.</p>
+<h2><a name="awk_formattage"></a>Formattage sophistiqu&eacute;.</h2>
+<p>Comme nous l'avons vu, les valeurs des diff&eacute;rentes colonnes d'un tableau 
+  peuvent &ecirc;tre affich&eacute;es en utilisant tout simplement la commande 
+  <tt>print</tt> de awk, et le num&eacute;ro de la colonne est pass&eacute; en 
+  utilisant le symbole '<tt>$</tt>'.</p>
+<p>Il est &eacute;galement possible d'afficher plusieurs colonnes :</p>
+<blockquote>
+  <p><tt>bash$ awk '{print $1,$2}' exemple_awk<br>
+    Mathematiques 100<br>
+    Physique 97<br>
+    Economie 89<br>
+    Japonais 17</tt></p>
+</blockquote>
+<p>mais aussi d'ins&eacute;rer explicitement des cha&icirc;nes dans cet affichage 
+  :</p>
+<blockquote> 
+  <p><tt><a name="awk_print"></a>bash$ awk '{print $1 , &quot;:&quot; , $2}' exemple_awk<br>
+    Mathematiques : 100<br>
+    Physique : 97<br>
+    Economie : 89<br>
+    Japonais : 17</tt></p>
+</blockquote>
+<p>Enfin, on notera que le joker <b><tt>'$0'</tt></b> d&eacute;signe <b>toutes 
+  les colonnes</b> :</p>
+<blockquote> 
+  <p><tt>bash$ awk '{print $0}' exemple_awk<br>
+    Mathematiques &nbsp;&nbsp;100 &nbsp;&nbsp;&nbsp;50 &nbsp;&nbsp;&nbsp;&nbsp;73<br>
+    Physique &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;97 &nbsp;&nbsp;&nbsp;&nbsp;43 
+    &nbsp;&nbsp;&nbsp;&nbsp;121<br>
+    Economie &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;89 &nbsp;&nbsp;&nbsp;&nbsp;23 
+    &nbsp;&nbsp;&nbsp;&nbsp;65<br>
+    Japonais &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;17 &nbsp;&nbsp;&nbsp;&nbsp;7 
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3</tt></p>
+</blockquote>
+<p>Cependant, on pourra &eacute;galement utiliser la commande plus raffin&eacute;e 
+  <b> <tt>printf</tt></b> (qui est en fait celle du C) : nous ne citerons ici 
+  que quelques-unes de ses utilisations, et le lecteur pourra se reporter &agrave; 
+  <a href="Links.html#links_unixtoole" target="_self">Unix tools for text processing</a>.</p>
+<p>D'une mani&egrave;re g&eacute;n&eacute;rale, la commande printf prend en entr&eacute;e 
+  :</p>
+<ul>
+  <li>une cha&icirc;ne de caract&egrave;res d&eacute;crivant le format qu'elle 
+    doit appliquer en sortie,</li>
+  <li>des arguments qu'il faut afficher</li>
+</ul>
+<p>La fa&ccedil;on la plus simple de pr&eacute;senter sa syntaxe est certainement 
+  de pr&eacute;senter un exemple :</p>
+<blockquote>
+  <p><tt>bash$ awk '{printf &quot;%s : %d\n&quot;, $1 , $2}' exemple_awk<br>
+    Mathematiques : 100<br>
+    Physique : 97<br>
+    Economie : 89<br>
+    Japonais : 17</tt></p>
+</blockquote>
+<p>Cela peut para&icirc;tre bien barbare, mais diss&eacute;quons cet exemple : 
+  la cha&icirc;ne <tt>&quot;%s : %d\n&quot;</tt> sp&eacute;cifie &agrave; printf 
+  :</p>
+<ul>
+  <li>quelles seront ses entr&eacute;es (et leur type) : cela correspond &agrave; 
+    '<tt>%s</tt>' et '<tt>%d</tt>' o&ugrave; '<tt>s</tt>' et '<tt>d</tt>' d&eacute;signent 
+    respectivement les types cha&icirc;ne de caract&egrave;res et entiers,</li>
+  <li>comment imprimer ces donn&eacute;es : afficher la cha&icirc;ne de caract&egrave;res, 
+    puis un espace suivi de <tt>':'</tt> et d'un autre espace, puis afficher l'entier 
+    et enfin passer &agrave; la ligne.</li>
+</ul>
+<p>Aux entr&eacute;es annonc&eacute;es &agrave; <tt>printf</tt> vont alors correspondre 
+  <tt>$1</tt> et <tt>$2</tt> : la premi&egrave;re et la deuxi&egrave;me colonne 
+  de notre tableau.</p>
+<p>D'une mani&egrave;re g&eacute;n&eacute;rale, on <b>annonce des donn&eacute;es 
+  &agrave; <tt>printf</tt> </b>en utilisant le symbole <b><tt>'%'</tt></b> suivi 
+  du type de la donn&eacute;e :</p>
+<dir> 
+  <li>'<tt>d</tt>' pour <b>entiers</b></li>
+  <ul>
+    <li>'<tt>3d</tt>' : entiers &agrave; 3 chiffres (des espaces seront ajout&eacute;s 
+      si n&eacute;cessaire)</li>
+    <li>'<tt>03d</tt>' : entiers &agrave; 3 chiffres (des zeros seront ajout&eacute;s 
+      si n&eacute;cessaire)</li>
+  </ul>
+  <li>'<tt>f</tt>' pour <b>flottant</b> (chiffres &agrave; virgule)</li>
+  <ul>
+    <li>'<tt>.3f</tt>' : trois chiffres seront affich&eacute;s apr&egrave;s la 
+      virgule</li>
+    <li>'<tt>7.3f</tt>' : formattage a 7 chiffres avant la virgule (des espaces 
+      seront rajoutes si n&eacute;cessaire) et 3 chiffres apr&egrave;s</li>
+  </ul>
+  <li>'<tt>s</tt>' pour <b>cha&icirc;ne de caract&egrave;res</b></li>
+  <ul>
+    <li>'10s' : cha&icirc;ne de caract&egrave;res de longueur 10 align&eacute;e 
+      &agrave; droite</li>
+    <li>'-10s' : cha&icirc;ne de caract&egrave;res de longueur 10 align&eacute;e 
+      &agrave; gauche</li>
+    <li>'-15s.10s' : cha&icirc;ne de caract&egrave;res de longueur 10 align&eacute;e 
+      &agrave; gauche sur 15 caract&egrave;res</li>
+  </ul>
+</dir>
+<p>Le but de toutes ces options est de pouvoir r&eacute;gler de mani&egrave;re 
+  pr&eacute;cise l'affichage des donn&eacute;es (et d'obtenir, entre autre, un 
+  bon alignement des caract&egrave;res - ce qui n'&eacute;tait <a href="awk.html#awk_print" target="_self">pas 
+  vrai avec print</a>). Quelques exemples :</p>
+<p><tt>bash$ awk '{printf &quot;%15s : %3d\n&quot;, $1 , $2}' exemple_awk<br>
+  &nbsp;&nbsp;Mathematiques : 100<br>
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Physique : &nbsp;97<br>
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Economie : &nbsp;89<br>
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Japonais : &nbsp;17</tt></p>
+<p>ou encore :</p>
+<p><tt>bash$ awk '{printf &quot;%-9.5s : %4d\n&quot; , $1 , $2}' exemple_awk<br>
+  Mathe &nbsp;&nbsp;&nbsp;&nbsp;: &nbsp;100<br>
+  Physi &nbsp;&nbsp;&nbsp;&nbsp;: &nbsp;&nbsp;97<br>
+  Econo &nbsp;&nbsp;&nbsp;&nbsp;: &nbsp;&nbsp;89<br>
+  Japon &nbsp;&nbsp;&nbsp;&nbsp;: &nbsp;&nbsp;17</tt></p>
+<h2><a name="awk_script"></a>Ecrire des scripts.</h2>
+<p>Comme c'&eacute;tait d&eacute;j&agrave; le cas pour le shell<tt> </tt>et <tt>sed</tt>, 
+  il est possible de regrouper toutes les commandes que l'on souhaite passer &agrave; 
+  awk dans un seul fichier appel&eacute; script. Un tel fichier peut se pr&eacute;senter 
+  essentiellement sous deux formes :</p>
+<ul>
+  <li>celle d'un <b>fichier que l'on va passer &agrave; awk</b> gr&acirc;ce &agrave; 
+    l'<b>option -f</b> :<br>
+    <br>
+    <tt>bash$ ls -la script_awk1<br>
+    -rw-r--r-- 1 bac bac 45 Mar 5 07:12 script_awk1<br>
+    <br>
+    bash$ cat script_awk1<br>
+    # Pour faire un script awk ...<br>
+    #<br>
+    {print $1} <br>
+    <br>
+    bash$ awk -f script_awk1 exemple_awk<br>
+    Mathematiques<br>
+    Physique<br>
+    Economie<br>
+    Japonais<br>
+    <br>
+    </tt></li>
+  <li>celle d'un <b>fichier ex&eacute;cutable</b> commen&ccedil;ant par une ligne 
+    '<tt>#! /bin/awk -f</tt>' qui indique au shell que ce qui suit est un script 
+    qui doit &ecirc;tre pass&eacute; &agrave; la commande '<tt>/bin/awk -f'</tt> 
+    :<br>
+    <br>
+    <tt>bash$ ls -la script_awk2<br>
+    -rwxr-xr-x 1 bac bac 29 Mar 5 07:16 script_awk2*<br>
+    <br>
+    bash$ cat script_awk2<br>
+    #! /bin/awk -f<br>
+    #<br>
+    {print $1} <br>
+    <br>
+    bash$ ./script_awk2 exemple_awk<br>
+    Mathematiques<br>
+    Physique<br>
+    Economie<br>
+    Japonais</tt></li>
+</ul>
+<hr>
+<a name="awk_test"></a>
+<table width="75%" border="1" align="center">
+  <tr> 
+    <td bgcolor="#EEEEEE"> 
+      <h1 align="center">Les tests awk</h1>
+    </td>
+  </tr>
+</table>
+<hr>
+<p>Comme nous l'avons d&eacute;j&agrave; entrevu, il est possible de n'<b>ex&eacute;cuter 
+  une action qu'&agrave; la condition qu'un certain test soit vrai</b>. C'est 
+  ces tests sur lesquels nous allons maintenant nous pencher.</p>
+<h2><a name="awk_comparaison"></a>Comparaisons num&eacute;riques.</h2>
+<p>Etant donn&eacute;es deux <b>colonnes contenant des chiffres</b>, il est possible 
+  d'effectuer diff&eacute;rents tests de comparaison :</p>
+<table width="42%" border="2" align="center">
+  <tr> 
+    <td width="24%"> 
+      <div align="center"><tt>==</tt></div>
+    </td>
+    <td width="76%">&nbsp;&nbsp;&nbsp;&eacute;galit&eacute;</td>
+  </tr>
+  <tr> 
+    <td width="24%"> 
+      <div align="center"><tt>&gt;</tt></div>
+    </td>
+    <td width="76%">&nbsp;&nbsp;&nbsp;strictement sup&eacute;rieur</td>
+  </tr>
+  <tr> 
+    <td width="24%"> 
+      <div align="center"><tt>&gt;=</tt></div>
+    </td>
+    <td width="76%">&nbsp;&nbsp;&nbsp;sup&eacute;rieur ou &eacute;gal</td>
+  </tr>
+  <tr> 
+    <td width="24%"> 
+      <div align="center"><tt>!=</tt></div>
+    </td>
+    <td width="76%">&nbsp;&nbsp;&nbsp;diff&eacute;rent</td>
+  </tr>
+  <tr> 
+    <td width="24%"> 
+      <div align="center"><tt>&lt;</tt></div>
+    </td>
+    <td width="76%">&nbsp;&nbsp;&nbsp;strictement inf&eacute;rieur</td>
+  </tr>
+  <tr> 
+    <td width="24%"> 
+      <div align="center"><tt>&lt;=</tt></div>
+    </td>
+    <td width="76%">&nbsp;&nbsp;&nbsp;inf&eacute;rieur ou &eacute;gal</td>
+  </tr>
+</table>
+<p>&nbsp;</p>
+<p>Par exemple :</p>
+<p><tt>bash$ awk '$2&gt;40 {printf &quot;%15s : %4d - Matching\n&quot; , $1 , 
+  $2}' exemple_awk<br>
+  &nbsp;&nbsp;Mathematiques : &nbsp;100 - Matching<br>
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Physique : &nbsp;&nbsp;97 - Matching<br>
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Economie : &nbsp;&nbsp;89 - Matching</tt></p>
+<h2><a name="awk_comchaine"></a>Comparaisons de cha&icirc;nes de caract&egrave;res.</h2>
+<p>De m&ecirc;me, &eacute;tant donn&eacute;es des <b>colonnes contenant des cha&icirc;nes 
+  de caract&egrave;res</b>, les tests suivants peuvent &ecirc;tre effectu&eacute;s 
+  :</p>
+<table width="42%" border="2" align="center">
+  <tr> 
+    <td width="26%"> 
+      <div align="center"><tt>==</tt></div>
+    </td>
+    <td width="74%">&nbsp;&nbsp;&nbsp;&eacute;galit&eacute;</td>
+  </tr>
+  <tr> 
+    <td width="26%"> 
+      <div align="center"><tt>$</tt><i>n</i><tt>~/</tt><i>regexp</i><tt>/</tt></div>
+    </td>
+    <td width="74%">&nbsp;&nbsp;&nbsp;v&eacute;rifie si <tt>$</tt><i>n</i> correspond 
+      au motif <i>regexp </i></td>
+  </tr>
+  <tr>
+    <td width="26%">
+      <div align="center"><tt>/</tt><i>regexp</i><tt>/</tt></div>
+    </td>
+    <td width="74%">&nbsp;&nbsp;&nbsp;v&eacute;rifie si la ligne courante correspond 
+      au motif</td>
+  </tr>
+</table>
+<p>Donnons maintenant quelques exemples :</p>
+<blockquote>
+  <p><tt>bash$ awk '$1==&quot;Japonais&quot; {print $1 &quot; contient &quot; 
+    $2 &quot; livres&quot;}' exemple_awk<br>
+    Japonais contient 17 livres</tt></p>
+</blockquote>
+<p>L'utilisation des expression r&eacute;guli&egrave;res est tr&egrave;s similaire 
+  &agrave; celle qui a &eacute;t&eacute; faite dans grep et sed :</p>
+<blockquote>
+  <p><tt>bash$ awk '$1~/^[MJ]/ {print $1 &quot; : &quot; $2}' exemple_awk<br>
+    Mathematiques : 100<br>
+    Japonais : 17</tt></p>
+</blockquote>
+<p>On recherche toutes les entr&eacute;es dont le premier champ commence par un 
+  '<tt>M</tt>' ou un '<tt>J</tt>' (expression '<tt>^[MJ]</tt>').</p>
+<p>Quels sont maintenant les lignes contenant la cha&icirc;ne '<tt>ique</tt>' 
+  :</p>
+<blockquote>
+  <p><tt>bash$ awk '$0~/ique/ {print $0}' exemple_awk<br>
+    Mathematiques &nbsp;&nbsp;100 &nbsp;&nbsp;&nbsp;&nbsp;50 &nbsp;&nbsp;&nbsp;&nbsp;73<br>
+    Physique &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;97 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;43 
+    &nbsp;&nbsp;&nbsp;&nbsp;121</tt></p>
+</blockquote>
+<p>Enfin, les lignes contenant un mot se terminant par 'ique' :</p>
+<blockquote>
+  <p><tt>bash$ awk '$0~/ique\&gt;/ {print $0}' exemple_awk<br>
+    Physique &nbsp;&nbsp;&nbsp;&nbsp;97 &nbsp;&nbsp;&nbsp;&nbsp;43 &nbsp;&nbsp;&nbsp;&nbsp;121</tt></p>
+</blockquote>
+<h2><a name="awk_lignes"></a>Rechercher certaines lignes.</h2>
+<p><tt>awk</tt> maintient une variable sp&eacute;ciale &quot;<b><tt>NR</tt></b>&quot; 
+  (pour Number of Record) contenant le num&eacute;ro de ligne de l'entr&eacute;e 
+  courante. Afin de rechercher une <b>ligne particuli&egrave;re</b>, il suffit 
+  d'effectuer un <b>test sur cette variable <tt>NR</tt></b>.</p>
+<blockquote>
+  <p><tt>bash$ awk 'NR==2 {print $1}' exemple_awk<br>
+    Physique<br>
+    <br>
+    bash$ awk 'NR&gt;=2 {print $1}' exemple_awk<br>
+    Physique<br>
+    Economie<br>
+    Japonais</tt></p>
+</blockquote>
+<p>On notera &eacute;galement que <tt>awk</tt> poss&egrave;de deux descripteurs 
+  de lignes particuliers : &quot;<b><tt>BEGIN</tt></b>&quot; et &quot;<b><tt>END</tt></b>&quot; 
+  permettant d'<b>ins&eacute;rer des commentaires</b> respectivement avant et 
+  apr&egrave;s les sorties <tt>awk</tt> :</p>
+<blockquote>
+  <p><tt>bash$ ls -la awk_script3<br>
+    -rwxr-xr-x 1 bac bac 211 Mar 5 09:03 awk_script3*<br>
+    <br>
+    bash$ cat awk_script3<br>
+    #! /bin/awk -f</tt></p>
+  <p><tt>BEGIN &nbsp;&nbsp;&nbsp;{printf &quot;%15s %15s %15s\n&quot; , &quot;Discipline&quot; 
+    , &quot;Nbr de livres&quot; , &quot;Nbr de revues&quot; }<br>
+    &nbsp;&nbsp;NR&gt;=2 &nbsp;{printf &quot;%15s %15d %15d\n&quot; , $1, $2, 
+    $3}<br>
+    END &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{print &quot;*************** FIN DE FICHIER 
+    ***************&quot;}</tt></p>
+  <p><tt><br>
+    bash$ ./awk_script3 exemple_awk<br>
+    Discipline&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Nbr de livres &nbsp;Nbr de revues<br>
+    Physique &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;97 
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;43<br>
+    Economie &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;89 
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;23<br>
+    Japonais &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;17 
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7<br>
+    *************** FIN DE FICHIER ***************</tt></p>
+</blockquote>
+<p>L'inter&ecirc;t d'utiliser <tt>printf</tt> plut&ocirc;t que <tt>print</tt> 
+  dans cet exemple est d'<b>aligner toutes les sorties</b> (c'est-&agrave;-dire, 
+  la ligne &quot;d'introduction&quot; <tt>BEGIN</tt>, puis les r&eacute;sultats 
+  de <tt>awk</tt>). Par curiosit&eacute;, on pourra essayer de remplacer les <tt>printf</tt> 
+  par des <tt>print</tt> ...</p>
+<p>Enfin, on notera qu'il est possible de sp&eacute;cifier un <b>intervalle de 
+  lignes</b> en donnant deux bornes s&eacute;par&eacute;es par une virgule :</p>
+<blockquote>
+  <p><tt>bash$ awk 'NR==1,NR==3 {print $1}' exemple_awk<br>
+    Mathematiques<br>
+    Physique<br>
+    Economie</tt></p>
+</blockquote>
+<p>Les lignes concern&eacute;es ici sont celles comprises entre la premi&egrave;re 
+  et la troisi&egrave;me.</p>
+<h2><a name="awk_combiner"></a>Combiner les tests.</h2>
+<p>Il est possible dans awk de combiner les tests pr&eacute;c&eacute;dents en 
+  utilisant les op&eacute;rateurs logiques :</p>
+<table width="27%" border="2" align="center">
+  <tr> 
+    <td width="24%"> 
+      <div align="center"><tt>&amp;&amp;</tt></div>
+    </td>
+    <td width="76%">&nbsp;&nbsp;&nbsp;et</td>
+  </tr>
+  <tr> 
+    <td width="24%"> 
+      <div align="center"><tt>||</tt></div>
+    </td>
+    <td width="76%">&nbsp;&nbsp;&nbsp;ou</td>
+  </tr>
+  <tr> 
+    <td width="24%"> 
+      <div align="center"><tt>!</tt></div>
+    </td>
+    <td width="76%">&nbsp;&nbsp;&nbsp;non</td>
+  </tr>
+</table>
+<p>Par exemple :</p>
+<blockquote>
+  <p><tt>bash$ awk '$1~/ique/ &amp;&amp; $2 &gt;= 100 {print $1, $2}' exemple_awk<br>
+    Mathematiques 100</tt></p>
+</blockquote>
+<p>L'expression pr&eacute;c&eacute;dente permet de rechercher toutes les lignes 
+  dont le premier champ contient la cha&icirc;ne de caract&egrave;res '<tt>ique</tt>' 
+  <b>et</b> dont le deuxi&egrave;me champ est sup&eacute;rieur &agrave; 100.</p>
+<blockquote>
+  <p><tt>bash$ awk '$1~/ais\&gt;/ || $2 &gt;= 100 {print $1, $2}' exemple_awk<br>
+    Mathematiques 100<br>
+    Japonais 17</tt></p>
+</blockquote>
+<p>On a recherch&eacute; toutes les lignes dont le premier champ contient un mot 
+  se terminant par '<tt>ais</tt>' <b>ou</b> dont le deuxi&egrave;me champ est 
+  sup&eacute;rieur &agrave; 100.</p>
+<hr>
+<a name="awk_variables"></a>
+<table width="75%" border="1" align="center">
+  <tr> 
+    <td bgcolor="#EEEEEE"> 
+      <h1 align="center">D&eacute;finir des variables</h1>
+    </td>
+  </tr>
+</table>
+<hr>
+<p>Lorsque l'on manipule des tableaux, on peut &ecirc;tre int&eacute;ress&eacute;s 
+  par :</p>
+<ul>
+  <li>rechercher des donn&eacute;es et les formater (c'est ce que nous avons vu 
+    pr&eacute;c&eacute;demment)</li>
+  <li>rechercher des donn&eacute;es et effectuer &agrave; partir de celles-ci 
+    des op&eacute;rations telles que leur moyenne ... mais pour cela, nous aurons 
+    besoin de <b>variables</b> (dans lesquelles nous stockerons - par exemple 
+    - la somme des chiffres rencontr&eacute;s).</li>
+</ul>
+<p>La mani&egrave;re de <b>d&eacute;finir un variable</b> en awk est tr&egrave;s 
+  simple : il suffit de l'<b>utiliser</b> (et elle est alors initialis&eacute;e 
+  automatiquement &agrave; 0) :</p>
+<blockquote> 
+  <p><tt>bash$ ls -la awk_script4<br>
+    -rwxr-xr-x 1 bac bac 81 Mar 5 09:40 awk_script4*<br>
+    <br>
+    bash$ cat awk_script4<br>
+    #! /bin/awk -f</tt></p>
+  <p><tt> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{sum = sum + $2}<br>
+    END &nbsp;&nbsp;&nbsp;{print &quot;Nombre total de livres : &quot; sum}</tt></p>
+  <p><tt>bash$ ./awk_script4 exemple_awk<br>
+    Nombre total de livres : 303</tt></p>
+</blockquote>
+<p>La premi&egrave;re fois que la variable <tt>sum</tt> est rencontr&eacute;e 
+  par <tt>awk</tt>, elle est initialis&eacute;e &agrave; 0, puis pour chaque ligne, 
+  elle est incr&eacute;ment&eacute;e de la valeur contenue dans <tt>$2</tt>.</p>
+<p>Afin d'avoir des exemples plus &eacute;loquents, consid&eacute;rons l'exemple 
+  (l&eacute;g&egrave;rement enrichi) suivant :</p>
+<blockquote> 
+  <p><tt>bash$ cat exemple_awk2<br>
+    Sciences &nbsp;&nbsp;Mathematiques &nbsp;&nbsp;100 &nbsp;&nbsp;&nbsp;50 &nbsp;&nbsp;&nbsp;73<br>
+    Sciences &nbsp;&nbsp;Physique &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;97 
+    &nbsp;&nbsp;&nbsp;&nbsp;43 &nbsp;&nbsp;&nbsp;121<br>
+    Lettres &nbsp;&nbsp;&nbsp;Economie &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;89 
+    &nbsp;&nbsp;&nbsp;&nbsp;23 &nbsp;&nbsp;&nbsp;65<br>
+    Lettres &nbsp;&nbsp;&nbsp;Japonais &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;17 
+    &nbsp;&nbsp;&nbsp;&nbsp;7 &nbsp;&nbsp;&nbsp;&nbsp;3</tt></p>
+</blockquote>
+<p>On a par exemple :</p>
+<blockquote>
+  <p><tt>bash$ cat awk_script5<br>
+    #! /bin/awk -f</tt></p>
+  <p><tt>$1==&quot;Sciences&quot; {suml = suml + $3 ; sumr = sumr + $4}<br>
+    END {printf &quot;Nombre total de livres scientifiques : %d\n&quot;, suml<br>
+    printf &quot;Nombre total de revues scientifiques : %d\n&quot; , sumr}</tt></p>
+  <p><tt>bash$ ./awk_script5 exemple_awk2<br>
+    Nombre total de livres scientifiques : 197<br>
+    Nombre total de revues scientifiques : 93</tt></p>
+</blockquote>
+<p>On notera qu'il est possible d'effectuer plusieurs op&eacute;rations successives 
+  en les s&eacute;parant par un <tt>';'</tt> (comme dans '<tt>suml = suml + $3 
+  ; sumr = sumr + $4</tt>').</p>
+<p>Nous terminerons cette section par l'exemple plus &quot;consistant&quot; suivant 
+  :</p>
+<blockquote>
+  <p><tt>bash$ cat awk_script6<br>
+    #! /bin/awk -f<br>
+    BEGIN {<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;printf &quot;%-15s %-15s %-15s %-15s %-15s\n&quot;,&quot;Discipline&quot;, 
+    &quot;Nr livres&quot;, &quot;Nr revues&quot;, &quot;Moyenne&quot;, &quot;Secteur&quot;<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}<br>
+    $1==&quot;Sciences&quot; {<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;printf 
+    &quot;%-15s %-15d %-15d %-15d %-15s\n&quot;, $2, $3, $4, ($2+$3)/2, $1<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sumsl 
+    = sumsl + $3 ; sumsr = sumsr + $4 ; nbrs = nbrs + 1<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}<br>
+    $1==&quot;Lettres&quot; &nbsp;{<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;printf 
+    &quot;%-15s %-15d %-15d %-15d %-15s\n&quot;, $2, $3, $4, ($2+$3)/2, $1<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sumll 
+    = sumll + $3 ; sumlr = sumlr + $4 ; nbrl = nbrl + 1<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}<br>
+    END &nbsp;&nbsp;{<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;printf &quot;---------------------------------------------------\n&quot;<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;printf &quot;%-15s %-15d %-15d\n&quot;, 
+    &quot;Total Sc :&quot;, sumsl, sumsr<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;printf &quot;%-15s %-15d %-15d\n&quot;, 
+    &quot;Total Le :&quot;, sumll, sumlr<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;printf &quot;%-15s %-15d %-15d %-15d\n&quot;, 
+    &quot;Moy Sc :&quot;, sumsl/nbrs,sumsr/nbrs,(sumsl+sumsr)/(2*nbrs)<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;printf &quot;%-15s %-15d %-15d %-15d\n&quot;, 
+    &quot;Moy Le :&quot;, sumll/nbrl,sumlr/nbrl,(sumll+sumlr)/(2*nbrl)<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}</tt><br>
+  </p>
+  <p><tt>bash$ ./awk_script6 exemple_awk2<br>
+    Discipline &nbsp;&nbsp;&nbsp;&nbsp;Nr livres &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Nr 
+    revues &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Moyenne &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Secteur<br>
+    Mathematiques &nbsp;100 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;50 
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;50 
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Sciences<br>
+    Physique &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;97 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;43 
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;48 
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Sciences<br>
+    Economie &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;89 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;23 
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;44 
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Lettres<br>
+    Japonais &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;17 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7 
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;8 
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Lettres<br>
+    ---------------------------------------------------<br>
+    Total Sc : &nbsp;&nbsp;&nbsp;&nbsp;197 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;93<br>
+    Total Le : &nbsp;&nbsp;&nbsp;&nbsp;106 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;30<br>
+    Moy Sc : &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;98 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;46 
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;72<br>
+    Moy Le : &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;53 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;15 
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;34</tt></p>
+</blockquote>
+<p>Dans cet exemple, on calcule le nombre moyen de livres et de revues par secteur 
+  (respectivement sciences et lettres). Les variables :</p>
+<ul>
+  <li><tt>sumsl</tt> : nombre de livres scientifiques</li>
+  <li><tt>sumsr</tt> : nombre de revues scientifiques</li>
+  <li><tt>sumll</tt> : nombre de livres litt&eacute;raires</li>
+  <li><tt>sumlr</tt> : nombre de revues litt&eacute;raires</li>
+  <li><tt>nbrs</tt> : nombre de secteurs scientifiques</li>
+  <li><tt>nbrl</tt> : nombre de secteurs litt&eacute;raires</li>
+</ul>
+<p><u><b>Remarque importante :</b></u></p>
+<p>Si <tt><b>BEGIN</b></tt>, <tt><b>END</b> </tt>ou un <b>test </b>sont suivis 
+  de plusieurs actions, on encardre ces derni&egrave;res par des accolades '{...}'. 
+  <b>L'accolade ouvrante <tt>'{'</tt> doit TOUJOURS &ecirc;tre sur la m&ecirc;me 
+  ligne que le BEGIN, END ou le test.</b></p>
+<p><u>Syntaxe correcte :</u></p>
+<blockquote>
+  <p><tt>BEGIN { <br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;commande 1<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;commande 2</tt><br>
+    <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; }<br>
+    NR==2 {<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;commande 3<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;commande 4<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}</tt></p>
+</blockquote>
+<p><u>Syntaxe incorrecte :</u></p>
+<blockquote> 
+  <p><tt><font color="#808080">BEGIN <br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; { <br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;commande 1<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;commande 2</font></tt><font color="#808080"><br>
+    <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; }<br>
+    NR==2 <br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; {<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;commande 3<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;commande 4<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}</tt></font></p>
+</blockquote>
+<hr>
+<a name="awk_suite"></a>
+<table width="75%" border="1" align="center">
+  <tr> 
+    <td bgcolor="#EEEEEE"> 
+      <h1 align="center">La suite ...</h1>
+    </td>
+  </tr>
+</table>
+<hr>
+<p>On notera seulement ici qu'il est &eacute;galement possible :</p>
+<ul>
+  <li>de d&eacute;finir des <b>variables de type tableau</b></li>
+  <li>d'utiliser la commande de <b>boucle <tt>for</tt></b> (qui permet par exemple 
+    d'&eacute;crire : de i=1 &agrave; i=10 faire ...) ou de <b>test <tt>if</tt></b></li>
+  <li>de <b>changer le s&eacute;parateur de mots</b> (variable <b><tt>FS</tt></b>) 
+    : par exemple, si les donn&eacute;es du tableau sont s&eacute;par&eacute;es 
+    par ':' et non par un espace ...</li>
+</ul>
+<p>Pour toutes ces possibilit&eacute;s, le lecteur se reportera &agrave; <a href="Links.html#links_unixtoole" target="_self">Unix 
+  tools for text processing</a> o&ugrave; toutes ces fonctionnalit&eacute;s sont 
+  amplement trait&eacute;es.</p>
+<p>Mentionnons cependant un petit exemple utilisant la commande <tt>if</tt> :</p>
+<blockquote>
+  <p><tt>{if (NR&gt;2 &amp;&amp; $1~/\&lt;[A-Z]/) print &quot;Good&quot;} </tt></p>
+</blockquote>
+<p><u>R&eacute;capitulatif :</u></p>
+<table width="33%" border="2" align="center">
+  <tr> 
+    <td> 
+      <div align="center"><tt>if (</tt><i>condition</i><tt>)</tt> <i>action</i></div>
+    </td>
+  </tr>
+  <tr> 
+    <td> 
+      <div align="center"><tt>if (</tt><i>condition</i><tt>)</tt> <i>action</i> 
+        <tt>else</tt> <i>action</i></div>
+    </td>
+  </tr>
+  <tr> 
+    <td> 
+      <div align="center"><tt>do </tt><i>action</i> <tt>while (</tt><i>condition</i><tt>)</tt></div>
+    </td>
+  </tr>
+  <tr> 
+    <td> 
+      <div align="center"><tt>for (</tt><i>expr1</i><tt>;</tt><i>expr2</i><tt>;</tt><i>expr3</i><tt>) 
+        </tt><i>action</i></div>
+    </td>
+  </tr>
+  <tr> 
+    <td> 
+      <div align="center"><tt>for (</tt><i>var</i><tt> in </tt><i>array</i><tt>) 
+        </tt><i>action</i></div>
+    </td>
+  </tr>
+</table>
+<p>&nbsp; </p>
+<p><img src="fleche.gif" width="40" height="30" align="absmiddle"> <a href="Exercices.html#exercice8" target="_self">Exercice 
+  8 </a></p>
+</body>
+</html>

@@ -1,0 +1,2410 @@
+<html>
+
+<head>
+
+<title>Untitled Document</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+
+</head>
+
+
+
+<body bgcolor="#FFFFFF">
+
+<a name="Linux1_bases"></a>
+
+<table width="75%" border="1" align="center" bordercolorlight="#999999" bordercolordark="#666666" bgcolor="#EFEFEF" bordercolor="#000000">
+
+  <tr bordercolor="#CCCCCC"> 
+
+    <td> 
+
+      <h1 align="center">Quelques notions de base</h1>
+
+    </td>
+
+  </tr>
+
+</table>
+
+<hr>
+
+<h2><a name="Linux1_utilisateur"></a>L'utilisateur : login et password.</h2>
+
+<p>Dans tout syst&egrave;me Unix (et donc dans Linux), &agrave; chaque utilisateur 
+
+  sont attribu&eacute;s :</p>
+
+<ul>
+
+  <li>un nom d'utilisateur (ou <b>login</b>)</li>
+
+  <li>un mot de passe (ou <b>password</b>)</li>
+
+</ul>
+
+<p>Le login est l'identifiant de chaque utilisateur et est g&eacute;n&eacute;ralement 
+
+  choisi en fonction du nom de famille, du pr&eacute;nom ... En revanche, sur 
+
+  tout syst&egrave;me Unix, il y a toujours une constante : le login de l'administrateur 
+
+  syst&egrave;me (<b>root</b>). Le root est aussi souvent appel&eacute; utilisateur 
+
+  privil&eacute;gi&eacute; car en tant qu'utilisateur syst&egrave;me, il a tous 
+
+  les droits sur la machine (il peut entre autre cr&eacute;er de nouveaux comptes, 
+
+  ou modifier des fichiers syst&egrave;mes). Contrairement &agrave; des syst&egrave;mes 
+
+  tels que Windows ou Macintosh, sous Unix, un utilisateur ne peut modifier que 
+
+  ses donn&eacute;es personnelles. Il lui sera donc entre autre impossible de 
+
+  modifier les fichiers d'autres utilisateurs et surtout les fichiers syst&egrave;mes, 
+
+  d'o&ugrave; la grande <i>robustesse des syst&egrave;mes Unix en r&eacute;seau</i> 
+
+  (m&ecirc;me si l'utilisateur fait une erreur de manipulation, il ne pourra endommager 
+
+  que ses donn&eacute;es personnelles, jamais le syst&egrave;me). Par ailleurs, 
+
+  c'est pour cette raison que les syst&egrave;mes Unix sont peu sensibles aux 
+
+  virus : les programmes ex&eacute;cut&eacute;s par un utilisateur ne peuvent 
+
+  eux aussi acc&eacute;der qu'aux donn&eacute;es de <i>cet</i> utilisateur, pas 
+
+  aux fichiers syst&egrave;me (qui appartiennent &agrave; root).</p>
+
+<p>Par ailleurs, un machine Linux est presque toujours reli&eacute;e au r&eacute;seau, 
+
+  et de par la nature du syst&egrave;me, son fonctionnement sera totalement li&eacute; 
+
+  au r&eacute;seau (l'acc&egrave;s &agrave; distance par exemple est tr&egrave;s 
+
+  profond&eacute;ment enracin&eacute; dans la &quot;culture Unix&quot;). Par cons&eacute;quent, 
+
+  compte-tenu des toutes les communications que va &eacute;tablir la machine avec 
+
+  l'ext&eacute;rieur, sous Unix, la <b>s&eacute;curit&eacute; est une priorit&eacute;</b>.</p>
+
+<p><i>Une machine pirat&eacute;e est la porte d'entr&eacute;e &agrave; de nombreux 
+
+  probl&egrave;mes sur ses voisines.</i></p>
+
+<h3>L'utilisateur et la s&eacute;curit&eacute;.</h3>
+
+<p>L'utilisateur doit se sentir concern&eacute; par les probl&egrave;mes de s&eacute;curit&eacute;. 
+
+  La premi&egrave;re chose qu'il se doit de faire est d'<b>avoir un mot de passe 
+
+  digne de ce nom</b>.</p>
+
+<table width="75%" border="1" bgcolor="#CCCCCC" align="center">
+
+  <tr> 
+
+    <td> 
+
+      <p><b><u>Qu'est-ce qu'un bon mot de passe :</u></b></p>
+
+      <p>un bon mot de passe comporte <b>8 caract&egrave;res</b> dont au moins 
+
+        un <b>caract&egrave;re sp&eacute;cial</b>, une <b>majuscule</b> et un 
+
+        <b>chiffre</b>. Il ne doit en aucun cas correspondre &agrave; un mot (m&ecirc;me 
+
+        pas en italien ni en allemand !) ni &agrave; un nom propre. <br>
+
+      </p>
+
+    </td>
+
+  </tr>
+
+  <tr> 
+
+    <td> 
+
+      <p><b><u>Mauvais exemples :</u></b></p>
+
+      <blockquote>
+
+        <p>alice13<br>
+
+          ari5ane<br>
+
+          !savoie<br>
+
+        </p>
+
+      </blockquote>
+
+    </td>
+
+  </tr>
+
+</table>
+
+<p><u>Pourquoi ne pas choisir un mauvais mot de passe :</u></p>
+
+<p>bien s&ucirc;r, personne ne va s'amuser &agrave; essayer les uns apr&egrave;s 
+  les autres tous les noms courants ou les noms propres de la terre. Cependant, 
+  il faut &ecirc;tre conscient qu'il existe des programmes qui font cela de mani&egrave;re 
+  automatique : de tels programmes prennent en entr&eacute;e un dictionnaire et 
+  l'utilisent en le &quot;triturant&quot; dans tous les sens. Compte-tenu de la 
+  puissance de calcul des ordinateurs actuels, un mauvais mot de passe ne tiendra 
+  pas longtemps !</p>
+
+<p><i>Un mot de passe est par ailleurs strictement confidentiel</i> : il est hors 
+  de question de le passer &agrave; quelqu'un pour qu'il v&eacute;rifie votre 
+  mail quand vous avez oubli&eacute; de le faire !</p>
+
+<h2><a name="Linux1_structure"></a>L'arborescence des fichiers et des r&eacute;pertoires</h2>
+
+<p>L'arborescence des fichiers et des r&eacute;pertoires sous Linux est - bien 
+  s&ucirc;r - du m&ecirc;me type que sous tous les autres syst&egrave;mes. Les 
+  fichiers sont r&eacute;partis sur une sorte d'arbre : on distingue les <b>r&eacute;pertoires</b> 
+  (ou dossiers - directory en anglais) et les <b>fichiers</b> (qui correspondent 
+  plus ou moins &agrave; des documents). Dans un r&eacute;pertoire, on classera 
+  &agrave; la fois d'autres fichiers et des r&eacute;pertoires (d'o&ugrave; la 
+  structure d'arbres).</p>
+<p>Sous Linux, on nomme <tt>&quot;/&quot;</tt> le r&eacute;pertoire racine, et 
+
+  un chemin dans des r&eacute;pertoires est d&eacute;sign&eacute; de la mani&egrave;re 
+
+  suivante :</p>
+
+<p><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/dir1/dir2/dir3/.../file</tt></p>
+
+<p>Par exemple, le r&eacute;pertoire de base d'un utilisateur dont le login est 
+
+  guest sera : <tt>/home/guest</tt> (c'est-&agrave;-dire dans le r&eacute;pertoire 
+
+  de base <tt>&quot;/&quot;</tt>, sous-r&eacute;pertoire <tt>&quot;home&quot;</tt>, 
+
+  puis sous-r&eacute;pertoire <tt>&quot;guest&quot;</tt>). </p>
+
+<p>Dans tout r&eacute;pertoire, on distingue <b>deux sous-r&eacute;pertoires</b> 
+
+  distingu&eacute;s :</p>
+
+<ul>
+
+  <li> &nbsp;<tt>&quot;.&quot;</tt> (qui d&eacute;signe le r&eacute;pertoire courant)</li>
+
+  <li>&nbsp;<tt>&quot;..&quot;</tt> (qui d&eacute;signe le r&eacute;pertoire pr&eacute;c&eacute;dent 
+
+    dans l'arborescence - ou r&eacute;pertoire au dessus du r&eacute;pertoire 
+
+    courant) </li>
+
+</ul>
+
+<hr>
+
+<a name="Linux1_KDE"></a>
+
+<table width="75%" border="1" align="center" bordercolor="#999999" bgcolor="#EFEFEF" bordercolorlight="#999999" bordercolordark="#666666">
+
+  <tr valign="middle"> 
+
+    <td> 
+
+      <div align="center">
+
+        <h1>L'interface KDE</h1>
+
+      </div>
+
+    </td>
+
+  </tr>
+
+</table>
+
+<hr>
+
+<p align="left"><b>KDE</b> est ce que l'on appelle un window manager (ou environnement 
+  de bureau), c'est-&agrave;-dire que c'est un programme qui se charge de cr&eacute;er 
+  puis de g&eacute;rer un bureau dans lesquelles vous pourrez travailler en utilisant 
+  diverses applications standard (suite bureautique, lecteur de mail, navigateur 
+  Web ...). Il ne faut surtout pas croire (contrairement &agrave; ce qui se passe 
+  sous Windows) que KDE est Linux : ce n'est qu'un programme et il existe bien 
+  d'autres Window managers tels que :</p>
+
+<ul>
+
+  <li>Gnome (qui est le plus proche de KDE)</li>
+
+  <li>WindowMaker</li>
+
+  <li>Afterstep ...</li>
+
+</ul>
+
+<p>Dans chacun de ces Window managers, vous aurez une apparence mais aussi un 
+
+  comportement diff&eacute;rent (dans Afterstep, par exemple, qui est le plus 
+
+  rustique, il n'y a aucun outil de configuration graphique : tout se fait par 
+
+  des fichiers de configuration ; en revanche, il est possible de configurer jusqu'aux 
+
+  raccourcis permettant de d&eacute;placer le curseur - pointeur de la souris 
+
+  - gr&acirc;ce au clavier).</p>
+
+<p>Nous n'aborderons ici - et ce de mani&egrave;re br&egrave;ve - que l'interface 
+
+  KDE. Cette derni&egrave;re est suffisamment intuitive pour qu'il n'y ait pas 
+
+  besoin de s'y attarder. Disons que les principaux traits sont :</p>
+
+<ul>
+
+  <li>l'existence, par d&eacute;faut, de <b>quatre bureaux</b> (figur&eacute;s 
+
+    dans la barre KDE) permettant d'avoir par exemple un bureau que l'on d&eacute;die 
+
+    au travail et un autre pour la navigation Web,</li>
+
+  <li>l'existence d'un <b>gestionnaire de fichiers</b> appel&eacute; <b>konqueror</b> 
+
+    (file manager) vous permettant graphiquement de g&eacute;rer vos fichiers 
+
+    (les copier, les d&eacute;placer ...). Il propose bien s&ucirc;r toutes les 
+
+    op&eacute;rations sur les fichiers &eacute;quivalentes &agrave; celles du 
+
+    shell,</li>
+
+  <li>l'existence d'un outil de configuration : <b>ConfigPanel</b> permettant 
+
+    de r&eacute;gler tout ou presque dans KDE,</li>
+
+  <li>l'existence de suites de logiciels tels que : <b>koffice</b> (contenant 
+
+    entre autre KWord, un &eacute;quivalent du Word Microsoft), <b>kmail </b>(un 
+
+    logiciel permettant de g&eacute;rer son mail) ...</li>
+
+</ul>
+
+<p>Pour acc&eacute;der au gestionnaire de fichiers, vous pouvez tout simplement 
+
+  cliquer sur l'ic&ocirc;ne <i>Home</i> !</p>
+
+<hr>
+
+<a name="Linux1_shell"></a>
+
+<table width="75%" border="1" align="center" bordercolorlight="#999999" bordercolordark="#666666" bgcolor="#EFEFEF">
+
+  <tr bordercolor="#CCCCCC"> 
+
+    <td> 
+
+      <h1 align="center">Le shell </h1>
+
+    </td>
+
+  </tr>
+
+</table>
+
+<hr>
+
+<p>Le <b>shell</b> est le langage de commande d'Unix (on peut le voir un peu comme 
+  un &eacute;quivalent du command.com DOS). En fait, parler &quot;du shell&quot; 
+  est un peu abusif puisqu'il existe en fait un certain nombre de langages shell. 
+  Les prinpaux shells sont :</p>
+
+<ul>
+
+  <li><b>sh</b> : le plus ancien des shells (qui est n&eacute; avec les premiers 
+
+    Unix),</li>
+
+  <li><b>csh</b> : un contemporain plus &eacute;volu&eacute; de sh,</li>
+
+  <li><b>tcsh</b> : une &eacute;volution de csh,</li>
+
+  <li><b>bash</b> : une &eacute;volution de sh,</li>
+
+  <li><b>zsh</b> ...</li>
+
+</ul>
+
+<p>Les deux principaux langages de shell sont <b>sh</b> et <b>csh</b> (et leur 
+
+  descendants actuels qui sont <b>bash</b> et <b>tcsh</b>).</p>
+
+<p>Point d'histoire sur le mot 'shell' : dans l'id&eacute;e des concepteurs il 
+  y a le 'noyau Linux' qui impl&eacute;mente une esp&egrave;ce de machine virtuelle 
+  dont les instructions sont les appels syst&egrave;mes et une coquille autour 
+  du noyau pour dialoguer avec : le shell.<br>
+</p>
+<p>Nous allons maintenant voir quelques-unes des principales commandes de shell 
+  (disons le minimum de survie). Apr&egrave;s avoir donn&eacute; un &quot;tronc 
+  commun&quot; &agrave; ces shells, nous pr&eacute;ciserons quelques commandes 
+  sp&eacute;cifiques &agrave; sh et csh qui seront bien utiles par la suite.</p>
+
+<p>On notera que d'une mani&egrave;re g&eacute;n&eacute;rale, lorsque l'on veut 
+
+  traiter un ensemble de fichiers, on peut utiliser un <b>joker</b> : le symbole 
+
+  &quot;<tt>*</tt>&quot;. Ainsi, si l'on souhaite d&eacute;signer tous les fichiers 
+
+  dont le nom commence par &quot;<tt>my</tt>&quot; et finit par &quot;<tt>.tex</tt>&quot;, 
+
+  on &eacute;crira &quot;<tt>my*.tex</tt>&quot;.</p>
+
+<p>Enfin, terminons cette introduction par la remarque capitale suivante :</p>
+
+<table width="46%" border="1" bgcolor="#CCCCCC" align="center">
+
+  <tr>
+
+    <td> 
+
+      <p align="center"><br>
+
+        <font size="+1">En shell Linux, la s&eacute;quence d'&eacute;chappement 
+
+        standard est :</font></p>
+
+      <p align="center"><font size="+1"><b>Ctrl-C</b></font><b><br>
+
+        </b></p>
+
+</td>
+
+  </tr>
+
+</table>
+
+<p>Pour quitter une commande on pourra presque toujours utiliser Ctrl-C (sauf 
+
+  pour less et more).</p>
+
+<hr>
+
+<h2><a name="Linux1_tronccommun"></a>Tronc commun : le shell de survie</h2>
+
+<p>Nous allons pr&eacute;senter ici les <b>commandes de base</b> du shell qui 
+
+  concerneront essentiellement l'arborescence, c'est-&agrave;-dire les r&eacute;pertoires 
+
+  et les fichiers. Ces commandes tr&egrave;s &eacute;l&eacute;mentaires sont communes 
+
+  &agrave; tous les shells, que ce soit sh, csh ou les autres.</p>
+
+<p>D'une mani&egrave;re g&eacute;n&eacute;rale, on peut passer des <b>options</b> 
+
+  &agrave; une commande de la forme -l, -a ... une option est toujours pr&eacute;c&eacute;d&eacute;e 
+
+  d'un signe -. Une option assez g&eacute;n&eacute;rale et bien utile est <b>--help 
+
+  </b>qui fournit g&eacute;n&eacute;ralement une aide sommaire sur les options 
+
+  disponibles pour la commande. On notera que les options peuvent &ecirc;tre cumul&eacute;es. 
+
+  Ainsi, au lieu de taper <tt>&quot;commande -l -a&quot;</tt>, on pr&eacute;f&egrave;rera 
+
+  <tt>&quot;commande -la&quot;</tt>. <br>
+
+  <u>Exemples : </u><br>
+
+  <tt>&nbsp;&nbsp;ls --help<br>
+
+  &nbsp;&nbsp;cp --help</tt><br>
+
+</p>
+
+<ul>
+
+  <li><b>cd</b> : (change directory)<br>
+
+    permet de changer de <a href="Linux1.html#Linux1_structure">r&eacute;pertoire</a>.<br>
+
+    <br>
+
+    <i>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</i><tt>cd&nbsp;&nbsp;</tt><i>nom_du_repertoire<br>
+
+    <br>
+
+    </i><u>Exemples :</u> <br>
+
+    &nbsp;&nbsp;&nbsp;&nbsp;<tt>bash$ cd ..</tt><tt><br>
+
+    &nbsp;&nbsp;bash$ cd /<br>
+
+    &nbsp;&nbsp;bash$ cd /home/guest<br>
+
+    &nbsp;&nbsp;bash$ cd /usr/bin<br>
+
+    <br>
+
+    </tt></li>
+
+  <li><b>pwd</b> : (print which directory)<br>
+
+    donne le <a href="Linux1.html#Linux1_structure">chemin</a> du r&eacute;pertoire 
+
+    actuel.<br>
+
+    <br>
+
+  </li>
+
+  <li><b>ls</b> : (list)<br>
+
+    donne la liste des fichiers contenus dans le r&eacute;pertoire actuel. Sans 
+
+    option, les fichiers dont le nom commence par un &quot;.&quot; n'apparaissent 
+
+    pas. <br>
+
+    <u>Options :<br>
+
+    </u><tt>&nbsp;&nbsp;ls -la</tt>&nbsp; (liste tous les fichiers (y compris 
+
+    ceux dont le nom commence par un &quot;.&quot;) en pr&eacute;cisant pour chacun 
+
+    d'eux leurs permissions, leur taille, leur date de cr&eacute;ation ...)<br>
+
+    <u>Exemple :</u><br>
+
+    <tt>&nbsp;&nbsp;bash $ ls -la</tt><br>
+
+    <br>
+
+  </li>
+
+  <li><b>pwd</b> : (print which directory)<br>
+
+    donne le r&eacute;pertoire courant.<br>
+
+    <br>
+
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<tt>pwd</tt><br>
+
+    <br>
+
+  </li>
+
+  <li><b>cp</b> : (copy)<br>
+
+    copie un fichier d'un emplacement vers un autre.<br>
+
+    <br>
+
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<tt>cp </tt><i>&nbsp;fichier_source&nbsp;&nbsp;</i> 
+
+    <i>r&eacute;pertoire_destination</i><br>
+
+    ou<br>
+
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<tt>cp </tt>&nbsp;<i>fichier_source&nbsp;&nbsp;</i> 
+
+    <i>fichier_destination</i><br>
+
+    ou<br>
+
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<tt>cp</tt> &nbsp;&nbsp;<i>fichier_source1</i> 
+
+    &nbsp;&nbsp;<i>fichier_source2</i> ... <i>r&eacute;pertoire_destination<br>
+
+    </i><br>
+
+    <u>Options :</u><br>
+
+    <tt>&nbsp;&nbsp;cp -r</tt><tt> &nbsp;</tt><i>repertoire_source&nbsp;&nbsp; 
+
+    repertoire_destination</i> (copie r&eacute;cursivement toute l'arborescence 
+
+    situ&eacute;e dans la source vers la destination).<br>
+
+    <tt>&nbsp;&nbsp;cp -i </tt>&nbsp;&nbsp;<i>source</i> &nbsp;&nbsp;<i>destination</i> 
+
+    (copie &quot;interactive&quot; ou &quot;s&eacute;curis&eacute;e&quot; : v&eacute;rifie 
+
+    si le fichier ou r&eacute;pertoire existe d&eacute;j&agrave;).<br>
+
+    <u>Exemples :</u><br>
+
+    <tt>&nbsp;&nbsp;bash$ cd /home/guest<br>
+
+    &nbsp;&nbsp;bash$ cp /home/other_guest/biblio.tex .<br>
+
+    &nbsp;&nbsp;bash$ cp *.tex article<br>
+
+    &nbsp;&nbsp;bash$ cp -ri /home/other_guest/article .<br>
+
+    &nbsp;&nbsp;bash$ cp -ri /home/other_guest/article/ article2<br>
+
+    <br>
+
+    </tt></li>
+
+  <li><b>mv</b> : (move)<br>
+
+    d&eacute;place un fichier d'un emplacement vers un autre.<br>
+
+    <br>
+
+    <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;mv</tt> <i>&nbsp;&nbsp;source</i>&nbsp;&nbsp; 
+
+    <i>destination<br>
+
+    </i><br>
+
+    <u>Options :<br>
+
+    </u><tt>&nbsp;&nbsp;mv </tt>-i &nbsp;&nbsp;<i>source &nbsp;&nbsp;destination</i> 
+
+    (comme pour cp : option &quot;s&eacute;curis&eacute;e&quot; ou &quot;interactive).<u><br>
+
+    Exemples :</u><br>
+
+    <tt>&nbsp;&nbsp;bash$ mv article2 article3<br>
+
+    &nbsp;&nbsp;bash$ mv fichier1 article3/</tt><br>
+
+    &nbsp;&nbsp;</li>
+
+  <li><b>rm</b> : (remove)<br>
+
+    efface un fichier.<br>
+
+    <br>
+
+    <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;rm</tt>&nbsp;&nbsp; <i>fichier</i><br>
+
+    <br>
+
+    <u>Options :</u><br>
+
+    <tt>&nbsp;&nbsp;</tt><tt>rm&nbsp;-r&nbsp;&nbsp;</tt><i>repertoire</i>&nbsp;(efface 
+
+    un r&eacute;pertoire et son contenu)<br>
+
+    <tt>&nbsp;&nbsp;rm -i&nbsp;&nbsp;</tt><i>fichier</i>&nbsp;(effacement interactif 
+
+    : demande une confirmation. A utiliser par exemple en combinaison avec -r)<br>
+
+    <tt>&nbsp;&nbsp;rm -f</tt><i><tt> </tt><i></i>&nbsp;&nbsp;fichier</i>&nbsp;(force 
+
+    l'effacement : aucune confirmation ne sera demand&eacute;e)<br>
+
+    <u>Exemples :</u><br>
+
+    <tt>&nbsp;&nbsp;bash$ rm biblio.tex</tt><br>
+
+    <tt>&nbsp;&nbsp;bash$ rm -ri article</tt><br>
+
+    <tt>&nbsp;&nbsp;bash$ rm -rf article3</tt><br>
+
+    <br>
+
+  </li>
+
+  <li><b>mkdir</b> : (make directory)<br>
+
+    cr&eacute;e un r&eacute;pertoire (ou dossier).<br>
+
+    <br>
+
+    <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;mkdir</tt> &nbsp;&nbsp;<i>nom_r&eacute;pertoire</i><br>
+
+    <br>
+
+    <u>Exemples :</u><br>
+
+    <tt>&nbsp;&nbsp;bash$ mkdir test<br>
+
+    </tt><br>
+
+  </li>
+
+  <li><b>rmdir</b> : (remove directory)<br>
+
+    efface un r&eacute;pertoire (qui doit imp&eacute;rativement &ecirc;tre vide).<br>
+
+    <br>
+
+    <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;rmdir</tt> &nbsp;&nbsp;<i>nom_r&eacute;pertoire</i><br>
+
+    <br>
+
+  </li>
+
+  <li><b>touch</b> :<br>
+
+    cr&eacute;e un fichier vide.<br>
+
+    <br>
+
+    <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;touch </tt><i>&nbsp;fichier</i><br>
+
+    <br>
+
+    <u>Exemples :</u><br>
+
+    <tt>&nbsp;&nbsp;bash$ touch lock</tt><br>
+
+    <br>
+
+  </li>
+
+  <li><b>man</b> :<br>
+
+    appelle une page de manuel.<b><br>
+
+    <br>
+
+    </b><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;man</tt> <i>commande<b><br>
+
+    </b></i><b><br>
+
+    </b><u>Exemples :</u><b><br>
+
+    <tt>&nbsp;&nbsp;</tt></b><tt>bash$ man latex<br>
+
+    &nbsp;&nbsp;bash$ man top</tt><b><br>
+
+    </b></li>
+
+</ul>
+
+<p>Sur un autre registre :</p>
+
+<ul>
+
+  <li><b>tar</b> :<br>
+
+    cr&eacute;e ou lit des archives (pouvant contenir des fichiers et des r&eacute;pertoires).<br>
+
+    <br>
+
+    <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tar cvf </tt>&nbsp;&nbsp;<i>nom_archive.tar 
+
+    &nbsp;&nbsp;fichier1 &nbsp;&nbsp;fichier2 ...</i>&nbsp;&nbsp;&nbsp;&nbsp;(cr&eacute;e 
+
+    un fichier archive.tar contenant fichier1 fichier2 ...)<br>
+
+    ou<br>
+
+    <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tar cvf </tt>&nbsp;&nbsp;<i>nom_archive.tar&nbsp;&nbsp;&nbsp;repertoire1 
+
+    ... fichier1 ...&nbsp;</i><br>
+
+    ou<br>
+
+    <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tar zcvf</tt> &nbsp;&nbsp;<i>nom_archive.tgz&nbsp;&nbsp;&nbsp;liste_fichiers_repertoires</i>&nbsp;&nbsp;&nbsp;&nbsp;(cr&eacute;e 
+
+    une archive compress&eacute;e avec gzip) <br>
+
+    ou<br>
+
+    <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tar xvf</tt>&nbsp;&nbsp;&nbsp;<i>nom_archive.tar&nbsp;</i>&nbsp;&nbsp;&nbsp;(extrait 
+
+    une archive, c'est-&agrave;-dire rend les fichiers archives)<br>
+
+    ou <br>
+
+    <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tar tvf</tt>&nbsp;&nbsp;<i>nom_archive.tar&nbsp;</i>&nbsp;&nbsp;&nbsp;(lit 
+
+    une archive et donne la liste des noms des fichiers contenus)<br>
+
+    ou<br>
+
+    <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tar zxvf</tt> <i>nom_archive.tgz 
+
+    </i>(extrait une archive compress&eacute;e)<br>
+
+    <br>
+
+    Dans toutes ces commandes, le <tt>&quot;v&quot; </tt>signifie <i>verbose</i> 
+
+    (ou bavard), c'est-&agrave;-dire que tar affiche une liste des fichiers qu'il 
+
+    est en train d'archiver. Essayez sans cette option !<br>
+
+    <br>
+
+    <u>Exemples :</u><br>
+
+    <tt>&nbsp;&nbsp;bash$ tar cvf test.tar lock article</tt><br>
+
+    <tt>&nbsp;&nbsp;bash$ tar zcvf test.tgz lock article</tt><br>
+
+    <tt>&nbsp;&nbsp;bash$ tar ztvf test.tgz</tt><br>
+
+    <br>
+
+  </li>
+
+  <li><b>gzip, gunzip</b> :<br>
+
+    compresse un fichier.<br>
+
+    <br>
+
+    <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gzip</tt> <i>&nbsp;&nbsp;nom_fichier</i>&nbsp;&nbsp;&nbsp;&nbsp;(compresse 
+
+    le fichier et le nomme en nom_fichier.gz)<br>
+
+    ou<br>
+
+    <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gzip</tt> <i>&nbsp;&nbsp;fichier 
+
+    &nbsp;&nbsp;nom_fichier_sortie&nbsp;</i>&nbsp;&nbsp;&nbsp;(compresse le fichier 
+
+    et le nomme nom_fichier_sortie)<br>
+
+    <br>
+
+    <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gunzip</tt> <i>nom_fichier.tgz&nbsp;</i>&nbsp;&nbsp;&nbsp;(d&eacute;compresse 
+
+    un fichier)<br>
+
+    <br>
+
+    <u>Options :</u><br>
+
+    <tt>&nbsp;&nbsp;gzip -n&nbsp;</tt><i> fichier</i> (o&ugrave; <tt>n</tt> est 
+
+    un entier allant de 1 &agrave; 9 indiquant le taux de compression - 9 : compression 
+
+    maximale)<br>
+
+    <u>Exemples :</u><br>
+
+    <tt>&nbsp;&nbsp;bash$ gzip -9 test.tar</tt><br>
+
+    <tt>&nbsp;&nbsp;bash$ gunzip test.tar.gz</tt><br>
+
+    <br>
+
+  </li>
+
+  <li><b>less, more</b> :<br>
+
+    ces deux commandes permettent de voir le contenu (texte) d'un fichier.<br>
+
+    <br>
+
+    <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;less</tt> &nbsp;&nbsp;<i>fichier</i><br>
+
+    <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;more</tt> &nbsp;&nbsp;<i>fichier</i><br>
+
+    <br>
+
+    Pour quitter ces modes : taper &quot;<tt>q</tt>&quot;.<br>
+
+  </li>
+
+</ul>
+
+<p>On citera encore des commandes comme <tt>du</tt>, <tt>df </tt>... utiliser 
+  le manuel pour en avoir une description !</p>
+<hr>
+
+<h2><a name="Linux1_recherche1"></a>Le B.A.BA de la recherche de donn&eacute;es</h2>
+
+<p>Donnons ici quelques rudiments sur deux commandes &eacute;l&eacute;mentaires 
+
+  de recherche de donn&eacute;es : <b>grep</b> et <b>find</b>. De mani&egrave;re 
+
+  distingu&eacute;e, on dirait que la commande <b>grep</b> permet de rechercher 
+
+  des expressions r&eacute;guli&egrave;res dans un fichier ou un ensemble de fichiers. 
+
+  Pour l'instant, disons qu'elle permet de chercher une suite de caract&egrave;res 
+
+  (un mot) dans un ensemble de fichiers.</p>
+
+<p>Par exemple :</p>
+
+<p><tt>&nbsp;&nbsp;bash$ grep toto myfile.tex&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>(recherche 
+
+  les occurrences du mot <tt>toto</tt> dans le fichier <tt>myfile.tex</tt>)<br>
+
+  <tt>&nbsp;&nbsp;bash$ grep toto *.tex&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+
+  </tt>(recherche les occurrences du mot <tt>toto</tt> dans tous les fichiers 
+
+  dont le nom finit par <tt>.tex</tt>)<br>
+
+  <tt>&nbsp;&nbsp;bash$ grep toto */*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>(recherche 
+
+  les occurrences de <tt>toto</tt> dans tous les sous-r&eacute;pertoires du r&eacute;pertoire 
+
+  courant) </p>
+
+<p>La commande <b>find</b> quant-&agrave;-elle, permet de retrouver un fichier. 
+
+  La syntaxe en est :</p>
+
+<p><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;find</tt> &nbsp;&nbsp;<i>repertoire_de_base</i> 
+
+  &nbsp;&nbsp;<tt>-name</tt> &nbsp;&nbsp;<i>nom_fichier</i></p>
+
+<p>on recherche, dans un certain sous-r&eacute;pertoire (ou sous-sous-r&eacute;pertoire 
+
+  ...) du r&eacute;pertoire de base sp&eacute;cifi&eacute; un fichier nomm&eacute; 
+
+  <i>nom_fichier</i>. Par exemple :</p>
+
+<p><tt>&nbsp;&nbsp;bash$ find . -name toto.tex&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>(recherche 
+
+  le fichier toto.tex &agrave; partir du r&eacute;pertoire courant)<br>
+
+  <tt>&nbsp;&nbsp;bash$ find /etc -name XF86Config &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>(recherche 
+
+  le fichier XF86Config &agrave; partir du r&eacute;pertoire /etc)<br>
+  <tt>&nbsp;&nbsp;bash$ find / -name &quot;*.tex&quot;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>(recherche 
+  tous les fichiers dont le nom finit par .tex &agrave; partir du r&eacute;pertoire 
+  racine /)</p>
+
+<p>On notera &eacute;galement que la commande <b>which</b> renvoit le chemin d'acc&egrave;s 
+
+  complet &agrave; un programme :</p>
+
+<p><tt>&nbsp;&nbsp;bash$ which sh<br>
+  &nbsp;&nbsp;/bin/sh<br>
+  &nbsp;&nbsp;bash$ which emacs<br>
+  &nbsp;&nbsp;/usr/bin/emacs</tt></p>
+<p>Enfin, nous citerons la commande <b>diff</b> qui renvoit la diff&eacute;rence 
+  entre deux fichiers :</p>
+<p><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;diff</tt> &nbsp;&nbsp;<i>fichier1</i>&nbsp;&nbsp; 
+  <i>fichier2</i></p>
+
+<hr>
+
+<h2><a name="Linux1_pipe"></a>Entr&eacute;e et sortie standard : la technologie 
+
+  des tuyaux</h2>
+
+<p>Sous Linux (et Unix en g&eacute;n&eacute;ral), les donn&eacute;es qui s'affichent 
+
+  dans une console sont trait&eacute;es comme un flux pouvant entrer ou sortir. 
+
+  Par cons&eacute;quent, on distingue :</p>
+
+<ul>
+
+  <li><i>l'entr&eacute;e standard</i></li>
+
+  <li><i>la sortie standard</i></li>
+
+  <li><i>la sortie d'erreur</i></li>
+
+</ul>
+
+<p>La commande la plus basique utilisant la sortie standard est sans doute le 
+
+  commande <b>echo</b> qui permet de renvoyer une chaine de caract&egrave;res 
+
+  sur la sortie standard. Sa syntaxe est :</p>
+
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<tt>echo</tt> &nbsp;&nbsp;&quot;<i>phrase</i>&quot;</p>
+
+<p>ou</p>
+
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<tt>echo -e</tt> &nbsp;&nbsp;&quot;<i>phrase</i>&quot;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(pour 
+
+  activer l'interpr&eacute;tation des caract&egrave;res sp&eacute;ciaux, voir 
+
+  ci-dessous)</p>
+
+<p>La phrase est alors envoy&eacute;e sur la sortie standard. Il faut savoir que 
+
+  tout texte peut &ecirc;tre vu comme une chaine de caract&egrave;res. Les sauts 
+
+  de lignes ou tabulations sont en fait cod&eacute;s comme des caract&egrave;res 
+
+  sp&eacute;ciaux dont voici les principaux :</p>
+
+<ul>
+
+  <li>espace : <tt>&quot;\ &quot;</tt></li>
+
+  <li>saut de ligne : <tt>&quot;\n&quot;</tt> (penser &agrave; <b>n</b>ewline)</li>
+
+  <li>tabulation : <tt>&quot;\t&quot;</tt> (t pour <b>t</b>abulation)</li>
+
+</ul>
+
+<p>On pourra par exemple regarder la diff&eacute;rence entre :</p>
+
+<p><tt>&nbsp;&nbsp;bash$ echo &quot;ceci est\nun\ttest&quot;<br>
+
+  &nbsp; </tt><tt>ceci est\nun\ttest<br>
+
+  &nbsp;&nbsp;bash$ echo -e &quot;ceci est\nun\ttest&quot;<br>
+
+  &nbsp;&nbsp;ceci est<br>
+
+  &nbsp;&nbsp;un&nbsp;&nbsp;&nbsp;&nbsp;test<br>
+
+  </tt></p>
+
+<p>Toutes les commandes que l'on tape ont pour entr&eacute;es et sorties ces entr&eacute;es 
+
+  et sorties standard que l'on peut imaginer un peu comme des tuyaux. D'une mani&egrave;re 
+
+  g&eacute;n&eacute;rale, pour enchainer deux commandes, on peut utiliser le <b>s&eacute;parateur 
+
+  &quot;;&quot;</b>. Ainsi :</p>
+
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>commande1</i>&nbsp; ;&nbsp; 
+
+  <i>commande2</i></p>
+
+<p>permet d'ex&eacute;cuter la commande1 puis la commande2. Par exemple, si l'un 
+
+  souhaite extraire une archive nomm&eacute;e arch.tgz dans un nouveau r&eacute;pertoire 
+
+  disons dossier1, on pourra taper :</p>
+
+<p><tt>&nbsp;&nbsp;bash$ mkdir dossier1<br>
+
+  &nbsp;&nbsp;bash$ cd dossier1 ; tar zxvf ../arch.tgz</tt></p>
+
+<p>ou</p>
+
+<p><tt>&nbsp;&nbsp;bash$ mkdir dossier1 ; cd dossier1 ; tar zxvf ../arch.tgz</tt></p>
+
+<p>A la diff&eacute;rence de &quot;;&quot;, le <b>s&eacute;parateur &quot;|&quot;</b> 
+
+  relie deux commandes qui sont ex&eacute;cut&eacute;es l'une &agrave; la suite 
+
+  de l'autre, mais telles que la sortie standard de la premi&egrave;re est envoy&eacute;e 
+
+  sur l'entr&eacute;e standard de la seconde. En d'autres termes, un tuyau (d'o&ugrave; 
+
+  le nom de pipe donn&eacute; au s&eacute;parateur &quot;|&quot;) relie la sortie 
+
+  de la premi&egrave;re commande &agrave; l'entr&eacute;e de la seconde. Ainsi 
+
+  :</p>
+
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>commande1&nbsp; | &nbsp;commande2</i></p>
+
+<p>envoie la sortie de commande1 sur l'entr&eacute;e de commande2. Par exemple 
+
+  :</p>
+
+<p><tt>&nbsp;&nbsp;bash$ ls /dev | less&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>(permet 
+
+  de visionner la liste de fichier contenus dans <tt>/dev</tt> avec la commande 
+
+  <tt>less</tt>)<br>
+
+  <tt>&nbsp;&nbsp;bash$ ls -la | grep toto&nbsp;&nbsp;&nbsp;&nbsp;</tt>(recherche 
+
+  la ligne correspondant au fichier <tt>toto</tt> dans les sorties de <tt>ls -la</tt>)</p>
+
+<p>Il est &eacute;galement possible de <b>rediriger</b> les entr&eacute;es et 
+
+  sorties standard vers un fichier. Pour cela, on peut utiliser les <b>s&eacute;parateurs 
+
+  &quot;&lt;&quot;</b> et <b>&quot;&gt;&quot;</b>. La syntaxe en est la suivante</p>
+
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>commande</i> &lt; <i>fichier<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt></i>(l'entr&eacute;e 
+
+  standard de la commande est branch&eacute;e sur le fichier)</p>
+
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>commande</i> &gt; <i>fichier<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt></i>(la 
+
+  sortie standard de la commande est branch&eacute;e sur le fichier)</p>
+
+<p>Un exemple est l'utilisation de cette commande en combinaision avec <tt>echo</tt> 
+
+  :</p>
+
+<p><tt>&nbsp;&nbsp;bash$ echo &quot;ceci est\nun test&quot; &gt; toto<br>
+
+  &nbsp;&nbsp;bash$ echo &quot;ceci est\nun test&quot; &gt; toto<br>
+
+  &nbsp;&nbsp;bash$ cat toto&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>(disons 
+
+  pour l'instant que la commande <tt>cat</tt> affiche le contenu d'un fichier)<tt><br>
+
+  &nbsp;&nbsp;ceci est\nun test<br>
+
+  &nbsp;&nbsp;bash$ echo -e &quot;ceci est\nun test&quot; &gt; toto<br>
+
+  &nbsp;&nbsp;bash$ cat toto<br>
+
+  &nbsp;&nbsp;ceci est<br>
+
+  &nbsp;&nbsp;un test</tt></p>
+
+<p>Un petit raffinement est que les redirections &quot;&gt;&quot; et &quot;&lt;&quot; 
+  cr&eacute;ent le fichier s'il n'existe pas et &eacute;crasent son contenu s'il 
+  existe. Le<b>redirecteur</b><b> &quot;&gt;&gt;&quot;</b> en revanche ajoute 
+  (ou concat&egrave;ne) la chaine de caract&egrave;res &agrave; la fin du fichier 
+  (s'il existe). Par exemple :</p>
+
+<p><tt>&nbsp;&nbsp;bash$ rm toto<br>
+
+  &nbsp;&nbsp;rm: d&eacute;truire `toto'? y<br>
+
+  &nbsp;&nbsp;bash$ echo &quot;test1&quot; &gt; toto<br>
+
+  &nbsp;&nbsp;bash$ cat toto<br>
+
+  &nbsp;&nbsp;test1<br>
+
+  &nbsp;&nbsp;bash$ echo &quot;test2&quot; &gt; toto<br>
+
+  &nbsp;&nbsp;bash$ cat toto<br>
+
+  &nbsp;&nbsp;test2<br>
+
+  &nbsp;&nbsp;bash$ echo &quot;test3&quot; &gt;&gt; toto<br>
+
+  &nbsp;&nbsp;bash$ cat toto<br>
+
+  &nbsp;&nbsp;test2<br>
+
+  </tt><tt>&nbsp;&nbsp;test3</tt></p>
+
+<p>Enfin revenons sur la commande <b>cat</b> (pour concatenate) qui n'est pas 
+
+  aussi &eacute;l&eacute;mentaire que les exemples pr&eacute;c&eacute;dents auraient 
+
+  pu le laisser supposer. Cette commande permet en fait de concat&eacute;ner des 
+
+  fichiers ou des chaines de caract&egrave;res qu'elle envoit sur la sortie standard. 
+
+  Ainsi :</p>
+
+<p><tt>&nbsp;&nbsp;bash$ echo &quot;test1&quot; &gt; toto1<br>
+
+  &nbsp;&nbsp;bash$ echo &quot;test2&quot; &gt; toto2<br>
+
+  &nbsp;&nbsp;bash$ cat toto1 toto2<br>
+
+  &nbsp;&nbsp;test1<br>
+
+  &nbsp;&nbsp;test2</tt></p>
+
+<p>Si aucun nom de fichier n'est donn&eacute; &agrave; cat, alors la commande 
+
+  lit ses entr&eacute;es sur l'entr&eacute;e standard. Par exemple :</p>
+
+<p><tt>&nbsp;&nbsp;bash$ cat &gt; toto<br>
+
+  &nbsp;&nbsp;ceci est&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>(l'utilisateur 
+
+  acc&egrave;de &agrave; l'entr&eacute;e standard et peut taper sont texte (&quot;Enter&quot; 
+
+  y compris) : Ctrl-C pour finir !)<tt><br>
+
+  &nbsp;&nbsp;un test<br>
+
+  &nbsp;&nbsp;de cat</tt></p>
+
+<p><tt>&nbsp;&nbsp;bash$ cat toto<br>
+
+  &nbsp;&nbsp;ceci est<br>
+
+  &nbsp;&nbsp;un test<br>
+
+  &nbsp;&nbsp;de cat</tt> </p>
+
+<p>On notera que la commande <tt>cat</tt> est souvent utilis&eacute;e comme pr&eacute;c&eacute;demment, 
+
+  c'est-&agrave;-dire en redirigeant ses sorties vers un fichier. C'est un moyen 
+
+  tr&egrave;s &eacute;conomique de cr&eacute;er un petit fichier texte (pour un 
+
+  script sed ou awk par exemple).</p>
+
+<p>Disons pour finir qu'il y a toujours de nombreux moyens d'effectuer une op&eacute;ration, 
+
+  ainsi pour mettre la phrase &quot;ceci est un test&quot; dans le fichier toto, 
+
+  on a d&eacute;j&agrave; vu deux solutions :</p>
+
+<p><tt>&nbsp;&nbsp;bash$ echo &quot;ceci est un test&quot; &gt; toto &nbsp;&nbsp;&nbsp;</tt>(solution<tt> 
+
+  echo</tt>) <tt><br>
+
+  &nbsp;&nbsp;bash$ cat toto<br>
+
+  &nbsp;&nbsp;ceci est un test<br>
+
+  <br>
+
+  &nbsp;&nbsp;bash$ cat &gt; toto&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>(solution<tt> 
+
+  cat</tt>) <tt><br>
+
+  &nbsp;&nbsp;ceci est un test2</tt></p>
+
+<p><tt>&nbsp;&nbsp;bash$ cat toto<br>
+
+  &nbsp;&nbsp;ceci est un test2</tt><br>
+
+</p>
+
+<p><b><u>Remarque :</u></b><br>
+  on peut dire &agrave; la commande <b>tar</b> d'utiliser l'entr&eacute;e ou la 
+  sortie standard, pour cela, il suffit d'utiliser le symbole <tt>&quot;-&quot;</tt>. 
+  Par exemple, </p>
+
+<p><tt>&nbsp;&nbsp;tar cvf - article/ </tt></p>
+
+<p>cr&eacute;e une archive &eacute;crite sur la sortie standard (au lieu d'un 
+
+  fichier <tt>.tar</tt>) contenant tout le r&eacute;pertoire article.</p>
+
+<p>Un petit test : que fait la commande suivante ?</p>
+
+<p><tt>&nbsp;&nbsp;tar cf - article | (cd article2 ; tar xvf - )</tt></p>
+<hr>
+<h2><a name="linux1_et"></a>Votre commande : avec ou sans <tt>'&amp;'.</tt></h2>
+<p>Apr&egrave;s toute commande tap&eacute;e en shell, il est possible d'ajouter 
+  le symbole <tt>'&amp;'</tt>.</p>
+<table width="46%" border="1" bgcolor="#CCCCCC" align="center">
+  <tr> 
+    <td> 
+      <p align="center"><br>
+        <font size="+1">Une commande suivie d'un '&amp;' <br>
+        sera ex&eacute;cut&eacute;e en t&acirc;che de fond.</font><b><br>
+        </b></p>
+      </td>
+  </tr>
+</table>
+<p>Ce qui signifie que le shell vous rendra la main (vous pourrez donc continuer 
+  &agrave; travailler) et ex&eacute;cutera votre commande &quot;en t&acirc;che 
+  de fond&quot;.</p>
+<p>Par exemple, faites la diff&eacute;rence entre :</p>
+<p><tt>&nbsp;&nbsp;bash$ emacs<br>
+  &nbsp;&nbsp;bash$ emacs &amp;</tt></p>
+<hr>
+<h2><a name="Linux1_permissionshell"></a>Les permissions</h2>
+
+<p>Sous Linux, tout utilisateur poss&egrave;de un <b>login</b> (ou nom d'utilisateur) 
+
+  qui lui est propre accompagn&eacute; d'un mot de passe et tout fichier appartient 
+
+  &agrave; l'un des utilisateurs de la machine. Cette remarque est moins anodine 
+
+  qu'il y parait car il vous est possible de contr&ocirc;ler l'acc&egrave;s aux 
+
+  fichiers qui vous appartiennent : c'est ce que l'on appelle les <b>permissions</b>. 
+
+  Les permissions (ou droits d'acc&egrave;s) permettent de limiter l'acc&egrave;s 
+
+  &agrave; vos fichiers, mais aussi vous interdisent &eacute;ventuellement l'acc&egrave;s 
+
+  aux fichiers des autres utilisateurs (et en particuliers aux fichiers syst&egrave;mes 
+
+  qui appartiennent g&eacute;n&eacute;ralement &agrave; l'administrateur syst&egrave;me 
+
+  ou <b>root</b>).</p>
+
+<p>Des permissions diff&eacute;rentes peuvent &ecirc;tre accord&eacute;es &agrave; 
+
+  :</p>
+
+<ul>
+
+  <li>l'<b>utilisateur</b> (c'est-&agrave;-dire vous)</li>
+
+  <li>le <b>groupe</b> (tout utilisateur appartient &agrave; un groupe : taper 
+
+    <b>id </b>- pour identity - pour voir quel est le votre !)</li>
+
+  <li>le <b>reste du monde</b> (c'est-&agrave;-dire tout utilisateur pouvant avoir 
+
+    acc&egrave;s &agrave; la machine)</li>
+
+</ul>
+
+<p>Pour chacune de ces cat&eacute;gories on peut r&eacute;gler s&eacute;par&eacute;ment 
+
+  les droits en :</p>
+
+<ul>
+
+  <li>en <b>lecture</b></li>
+
+  <li>en <b>&eacute;criture</b></li>
+
+  <li>en <b>ex&eacute;cution</b></li>
+
+</ul>
+
+<p>Ainsi, un fichier peut &ecirc;tre lu mais pas ex&eacute;cut&eacute; et surtout, 
+
+  un programme que l'on laisse ex&eacute;cuter peut ne pas &ecirc;tre lisible. 
+
+  En shell, les permissions d'un fichier apparaissent en utilisant par exemple, 
+
+  le commande <tt>ls -la</tt> (liste d&eacute;taill&eacute;e). Ces permissions 
+
+  sont repr&eacute;sent&eacute;es par une chaine de caract&egrave;res de la forme 
+
+  :</p>
+
+<table width="61%" border="1" align="center">
+
+  <tr> 
+
+    <td colspan="3"> 
+
+      <div align="center"><b>U</b>tilisateur</div>
+
+    </td>
+
+    <td colspan="3"> 
+
+      <div align="center"><b>G</b>roupe</div>
+
+    </td>
+
+    <td colspan="3"> 
+
+      <div align="center"><b>O</b>thers</div>
+
+    </td>
+
+  </tr>
+
+  <tr> 
+
+    <td>
+
+      <div align="center"><b>r</b>ead</div>
+
+    </td>
+
+    <td>
+
+      <div align="center"><b>w</b>rite</div>
+
+    </td>
+
+    <td>
+
+      <div align="center">e<b>x</b>ecute</div>
+
+    </td>
+
+    <td>
+
+      <div align="center"><b>r</b>ead</div>
+
+    </td>
+
+    <td>
+
+      <div align="center"><b>w</b>rite</div>
+
+    </td>
+
+    <td>
+
+      <div align="center">e<b>x</b>ecute</div>
+
+    </td>
+
+    <td>
+
+      <div align="center"><b>r</b>ead</div>
+
+    </td>
+
+    <td>
+
+      <div align="center"><b>w</b>rite</div>
+
+    </td>
+
+    <td>
+
+      <div align="center">e<b>x</b>ecute</div>
+
+    </td>
+
+  </tr>
+
+</table>
+
+<p>&nbsp; </p>
+
+<p><tt>&nbsp;&nbsp;bash$ ls -la toto<br>
+
+  &nbsp;&nbsp;-rw-r--r-- 1 guest user 18 f&eacute;v 26 09:57 toto</tt></p>
+
+<p>cela signifie que le fichier toto (qui appartient &agrave; l'utilisateur <tt>guest</tt> 
+
+  du groupe <tt>user</tt>) est en :</p>
+
+<ul>
+
+  <li>lecture et &eacute;criture pour l'utilisateur</li>
+
+  <li>lecture pour le groupe</li>
+
+  <li>lecture pour le reste du monde</li>
+
+</ul>
+
+<p>Pour modifier ces permissions, en shell, on utilise la commande <b>chmod</b> 
+
+  &agrave; laquelle on passe des arguments du type : <tt>u+w</tt> (ajouter &agrave; 
+
+  l'utilisateur le droit d'&eacute;criture) ou <tt>g-x</tt> (ajouter au groupe 
+
+  le droit d'ex&eacute;cution) ou encore <tt>o+rx</tt> (ajouter au reste du monde 
+
+  les droits de lecture et d'ex&eacute;cution). On peut passer &agrave; chmod 
+
+  une liste de telles commandes s&eacute;par&eacute;es par des virgules.</p>
+
+<p>A retenir :</p>
+
+<ul>
+
+  <li><tt>u</tt> pour l'utilisateur</li>
+
+  <li><tt>g</tt> pour le groupe</li>
+
+  <li><tt>o</tt> pour le reste du monde (other)</li>
+
+  <li><tt>a</tt> pour toutes ces cat&eacute;gories &agrave; la fois</li>
+
+</ul>
+
+<p>et</p>
+
+<ul>
+
+  <li><tt>+r</tt> ou <tt>-r</tt> pour ajouter ou enlever le droit de lecture</li>
+
+  <li><tt>+w</tt> ou <tt>-w</tt> pour ajouter ou enlever le droit d'&eacute;criture</li>
+
+  <li><tt>+x</tt> ou <tt>-x</tt> pour ajouter ou enlever le droit d'ex&eacute;cution</li>
+
+</ul>
+
+<p>Par exemple :</p>
+
+<p><tt>&nbsp;&nbsp;bash$ chmod u+x,g+x,o-r,o+x toto<br>
+
+  &nbsp;&nbsp;bash$ ls -la toto<br>
+
+  &nbsp;&nbsp;-rwxr-x--x 1 bac bac 18 f&eacute;v 26 09:57 toto*</tt><br>
+
+  <tt>&nbsp;&nbsp;bash$ chmod a+r toto<br>
+
+  &nbsp;&nbsp;bash$ ls -la toto<br>
+
+  &nbsp;&nbsp;-rwxr-xr-x 1 bac bac 32 f&eacute;v 26 15:49 toto*</tt></p>
+
+<p>On peut &eacute;galement assigner une permission compl&egrave;te de la mani&egrave;re 
+
+  suivante :</p>
+
+<p><tt>&nbsp;&nbsp;bash$ chmod o=rx toto<br>
+
+  &nbsp;&nbsp;bash$ ls -la toto<br>
+
+  &nbsp;&nbsp;-rwxr-xr-x 1 bac bac 18 f&eacute;v 26 09:57 toto*</tt></p>
+
+<p>Une autre mani&egrave;re d'assigner et de contr&ocirc;ler les permissions est 
+
+  d'utiliser l'interface <b><a href="Linux1.html#Linux1_KDE">KDE</a> </b>pour 
+
+  &eacute;diter ces permissions. Dans le gestionnaire de fichiers, en cliquant 
+
+  droite sur le fichier, choisir <b>Propri&eacute;t&eacute;s</b> puis <b>Permissions</b> 
+
+  : il n'y a plus qu'&agrave; cocher les cases appropri&eacute;es ...</p>
+
+<hr>
+
+<h2><a name="Linux1_processus"></a>Les processus, la m&eacute;moire</h2>
+
+<p>Le syst&egrave;me Linux (et Unix en g&eacute;n&eacute;ral) est ce que l'on 
+
+  appelle <b>multit&acirc;ches</b> et <b>multiutilisateurs</b>, ce qui signifie 
+
+  que sur une m&ecirc;me machine, plusieurs programmes peuvent &ecirc;tre ex&eacute;cut&eacute;s 
+
+  en m&ecirc;me temps (comme un navigateur Web, un logiciel de lecture de mail, 
+
+  un &eacute;diteur de textes ...) Tous ces programmes qui sont ex&eacute;cut&eacute;s 
+
+  en m&ecirc;me temps sont appel&eacute;s <b>processus</b>. Un processus appartient 
+
+  - tout comme un fichier - &agrave; un utilisateur, et est r&eacute;f&eacute;renc&eacute; 
+
+  gr&acirc;ce &agrave; un num&eacute;ro (que l'on appelle <b>pid</b> - process 
+
+  identity).</p>
+
+<p>Afin de connaitre tous les processus en cours d'ex&eacute;cution &agrave; un 
+
+  instant donn&eacute;, on peut utiliser la commande <b>ps</b> &agrave; laquelle 
+
+  on fournit g&eacute;n&eacute;ralement les options <tt>&quot;aux&quot;</tt> (ces 
+
+  options permettent d'obtenir tous les processus dans un format relativement 
+
+  agr&eacute;able). Par exemple, un r&eacute;sultat standard est :</p>
+
+<p><tt>&nbsp;&nbsp;bash$ ps aux<br>
+
+  &nbsp;&nbsp;USER &nbsp;&nbsp;&nbsp;&nbsp;PID %CPU &nbsp;%MEM &nbsp;VSZ &nbsp;&nbsp;RSS 
+
+  TTY STAT START &nbsp;TIME &nbsp;COMMAND<br>
+
+  &nbsp;&nbsp;root &nbsp;&nbsp;&nbsp;&nbsp;1 &nbsp;&nbsp;0.0 &nbsp;&nbsp;0.4 &nbsp;&nbsp;1356 
+
+  &nbsp;528 ? &nbsp;&nbsp;S &nbsp;&nbsp;&nbsp;08:48 &nbsp;0:03 &nbsp;init [3]<br>
+
+  &nbsp;&nbsp;root &nbsp;&nbsp;&nbsp;&nbsp;2 &nbsp;&nbsp;0.0 &nbsp;&nbsp;0.0 &nbsp;&nbsp;0 
+
+  &nbsp;&nbsp;&nbsp;&nbsp;0 &nbsp;&nbsp;? &nbsp;&nbsp;SW &nbsp;&nbsp;08:48 &nbsp;0:00 
+
+  &nbsp;[keventd]<br>
+
+  &nbsp;&nbsp;root &nbsp;&nbsp;&nbsp;&nbsp;3 &nbsp;&nbsp;0.0 &nbsp;&nbsp;0.0 &nbsp;&nbsp;0 
+
+  &nbsp;&nbsp;&nbsp;&nbsp;0 &nbsp;&nbsp;? &nbsp;&nbsp;SW &nbsp;&nbsp;08:48 &nbsp;0:00 
+
+  &nbsp;[kapm-idled]<br>
+
+  &nbsp;&nbsp;root &nbsp;&nbsp;&nbsp;&nbsp;4 &nbsp;&nbsp;0.0 &nbsp;&nbsp;0.0 &nbsp;&nbsp;0 
+
+  &nbsp;&nbsp;&nbsp;&nbsp;0 &nbsp;&nbsp;? &nbsp;&nbsp;SW &nbsp;&nbsp;08:48 &nbsp;0:00 
+
+  &nbsp;[kswapd]<br>
+
+  &nbsp;&nbsp;root &nbsp;&nbsp;&nbsp;&nbsp;5 &nbsp;&nbsp;0.0 &nbsp;&nbsp;0.0 &nbsp;&nbsp;0 
+
+  &nbsp;&nbsp;&nbsp;&nbsp;0 &nbsp;&nbsp;? &nbsp;&nbsp;SW &nbsp;&nbsp;08:48 &nbsp;0:00 
+
+  &nbsp;[kreclaimd]<br>
+
+  &nbsp;&nbsp;root &nbsp;&nbsp;&nbsp;&nbsp;6 &nbsp;&nbsp;0.0 &nbsp;&nbsp;0.0 &nbsp;&nbsp;0 
+
+  &nbsp;&nbsp;&nbsp;&nbsp;0 &nbsp;&nbsp;? &nbsp;&nbsp;SW &nbsp;&nbsp;08:48 &nbsp;0:00 
+
+  &nbsp;[bdflush]<br>
+
+  &nbsp;&nbsp;root &nbsp;&nbsp;&nbsp;&nbsp;7 &nbsp;&nbsp;0.0 &nbsp;&nbsp;0.0 &nbsp;&nbsp;0 
+
+  &nbsp;&nbsp;&nbsp;&nbsp;0 &nbsp;&nbsp;? &nbsp;&nbsp;SW &nbsp;&nbsp;08:48 &nbsp;0:00 
+
+  &nbsp;[kupdated]<br>
+
+  &nbsp;&nbsp;root &nbsp;&nbsp;469 &nbsp;&nbsp;0.0 &nbsp;&nbsp;0.0 &nbsp;&nbsp;0 
+
+  &nbsp;&nbsp;&nbsp;&nbsp;0 &nbsp;&nbsp;? &nbsp;&nbsp;SW &nbsp;&nbsp;08:48 &nbsp;0:00 
+
+  &nbsp;[eth0]<br>
+
+  &nbsp;&nbsp;root &nbsp;&nbsp;524 &nbsp;&nbsp;0.0 &nbsp;&nbsp;0.4 &nbsp;1428 
+
+  &nbsp;612 &nbsp;? &nbsp;&nbsp;S &nbsp;&nbsp;&nbsp;08:48 &nbsp;0:00 &nbsp;syslogd 
+
+  -m 0<br>
+
+  &nbsp;&nbsp;root &nbsp;&nbsp;533 &nbsp;&nbsp;0.0 &nbsp;&nbsp;0.8 &nbsp;1976 
+
+  1092 &nbsp;? &nbsp;&nbsp;S &nbsp;&nbsp;&nbsp;08:48 &nbsp;0:00 &nbsp;klogd -2<br>
+
+  &nbsp;&nbsp;root &nbsp;&nbsp;561 &nbsp;&nbsp;0.0 &nbsp;&nbsp;0.7 &nbsp;2248 
+
+  &nbsp;976 &nbsp;? &nbsp;&nbsp;S &nbsp;&nbsp;&nbsp;08:48 &nbsp;0:00 &nbsp;xinetd 
+
+  -reuse -pi<br>
+
+  &nbsp;&nbsp;root &nbsp;&nbsp;573 &nbsp;&nbsp;0.0 &nbsp;&nbsp;0.4 &nbsp;1440 
+
+  &nbsp;588 &nbsp;? &nbsp;&nbsp;S &nbsp;&nbsp;&nbsp;08:48 &nbsp;0:00 &nbsp;lpd<br>
+
+  &nbsp;&nbsp;root &nbsp;&nbsp;658 &nbsp;&nbsp;0.0 &nbsp;&nbsp;0.3 &nbsp;1380 
+
+  &nbsp;492 &nbsp;? &nbsp;&nbsp;S &nbsp;&nbsp;&nbsp;08:48 &nbsp;0:00 &nbsp;gpm 
+
+  -t imps2 -m /<br>
+
+  &nbsp;&nbsp;nobody 691 &nbsp;&nbsp;0.0 &nbsp;&nbsp;0.8 &nbsp;2140 1020 &nbsp;? 
+
+  &nbsp;&nbsp;S &nbsp;&nbsp;&nbsp;08:48 &nbsp;0:00 &nbsp;proftpd (acceptin<br>
+
+  &nbsp;&nbsp;root &nbsp;&nbsp;703 &nbsp;&nbsp;0.0 &nbsp;&nbsp;0.5 &nbsp;1576 
+
+  &nbsp;704 &nbsp;? &nbsp;&nbsp;S &nbsp;&nbsp;&nbsp;08:48 &nbsp;0:00 &nbsp;crond<br>
+
+  &nbsp;&nbsp;xfs &nbsp;&nbsp;&nbsp;716 &nbsp;&nbsp;0.0 &nbsp;&nbsp;2.8 &nbsp;4796 
+
+  3660 &nbsp;? &nbsp;&nbsp;S &nbsp;&nbsp;&nbsp;08:48 &nbsp;0:01 &nbsp;xfs -port 
+
+  -1 -dae<br>
+
+  &nbsp;&nbsp;root &nbsp;&nbsp;752 &nbsp;&nbsp;0.0 &nbsp;&nbsp;1.0 &nbsp;2368 
+
+  1308 tty1 S &nbsp;&nbsp;&nbsp;08:49 &nbsp;0:00 &nbsp;login -- bac<br>
+
+  &nbsp;&nbsp;root &nbsp;&nbsp;753 &nbsp;&nbsp;0.0 &nbsp;&nbsp;0.3 &nbsp;1324 
+
+  &nbsp;448 tty2 S &nbsp;&nbsp;&nbsp;08:49 &nbsp;0:00 &nbsp;/sbin/mingetty tt<br>
+
+  &nbsp;&nbsp;root &nbsp;&nbsp;754 &nbsp;&nbsp;0.0 &nbsp;&nbsp;0.3 &nbsp;1324 
+
+  &nbsp;448 tty3 S &nbsp;&nbsp;&nbsp;08:49 &nbsp;0:00 &nbsp;/sbin/mingetty tt<br>
+
+  &nbsp;&nbsp;root &nbsp;&nbsp;755 &nbsp;&nbsp;0.0 &nbsp;&nbsp;0.3 &nbsp;1324 
+
+  &nbsp;448 tty4 S &nbsp;&nbsp;&nbsp;08:49 &nbsp;0:00 &nbsp;/sbin/mingetty tt<br>
+
+  &nbsp;&nbsp;root &nbsp;&nbsp;756 &nbsp;&nbsp;0.0 &nbsp;&nbsp;0.3 &nbsp;1324 
+
+  &nbsp;448 tty5 S &nbsp;&nbsp;&nbsp;08:49 &nbsp;0:00 &nbsp;/sbin/mingetty tt<br>
+
+  &nbsp;&nbsp;root &nbsp;&nbsp;757 &nbsp;&nbsp;0.0 &nbsp;&nbsp;0.3 &nbsp;1324 
+
+  &nbsp;448 tty6 S &nbsp;&nbsp;&nbsp;08:49 &nbsp;0:00 &nbsp;/sbin/mingetty tt<br>
+
+  &nbsp;&nbsp;bac &nbsp;&nbsp;&nbsp;762 &nbsp;&nbsp;0.0 &nbsp;&nbsp;1.2 &nbsp;2688 
+
+  1596 tty1 S &nbsp;&nbsp;&nbsp;08:52 &nbsp;0:00 &nbsp;-bash <br>
+
+  &nbsp;&nbsp;bac &nbsp;&nbsp;1029 &nbsp;&nbsp;0.0 &nbsp;&nbsp;0.6 &nbsp;2880 
+
+  &nbsp;836 tty1 S &nbsp;&nbsp;&nbsp;11:01 &nbsp;0:00 &nbsp;xinit /etc/X11/xi<br>
+
+  &nbsp;&nbsp;root &nbsp;1034 &nbsp;&nbsp;0.0 &nbsp;&nbsp;4.9 58836 6316 ? &nbsp;&nbsp;&nbsp;S 
+
+  &nbsp;&nbsp;&nbsp;11:01 &nbsp;0:03 &nbsp;/etc/X11/X :0 -au<br>
+
+  &nbsp;&nbsp;bac &nbsp;&nbsp;1037 &nbsp;&nbsp;0.0 &nbsp;&nbsp;4.1 12416 5268 
+
+  tty1 S &nbsp;&nbsp;&nbsp;11:01 &nbsp;0:00 &nbsp;ksmserver --resto<br>
+
+  &nbsp;&nbsp;bac &nbsp;&nbsp;1065 &nbsp;&nbsp;0.0 &nbsp;&nbsp;0.8 &nbsp;2968 
+
+  1044 ? &nbsp;&nbsp;&nbsp;S &nbsp;&nbsp;&nbsp;11:01 &nbsp;0:00 &nbsp;/usr/bin/imwheel<br>
+
+  &nbsp;&nbsp;bac &nbsp;&nbsp;1108 &nbsp;&nbsp;0.0 &nbsp;&nbsp;4.1 16348 5312 
+
+  ? &nbsp;&nbsp;&nbsp;S &nbsp;&nbsp;&nbsp;11:01 &nbsp;0:00 &nbsp;kdeinit: dcopserv<br>
+
+  &nbsp;&nbsp;bac &nbsp;&nbsp;1110 &nbsp;&nbsp;0.0 &nbsp;&nbsp;4.7 16748 6040 
+
+  ? &nbsp;&nbsp;&nbsp;S &nbsp;&nbsp;&nbsp;11:01 &nbsp;0:00 &nbsp;kdeinit: klaunche<br>
+
+  &nbsp;&nbsp;bac &nbsp;&nbsp;1112 &nbsp;&nbsp;0.0 &nbsp;&nbsp;4.5 16340 5768 
+
+  ? &nbsp;&nbsp;&nbsp;S &nbsp;&nbsp;&nbsp;11:01 &nbsp;0:00 &nbsp;kdeinit: kded<br>
+
+  &nbsp;&nbsp;</tt></p>
+
+<p>etc ... Comme on peut le voir, figurent en particulier dans cette liste, pour 
+
+  chaque processus, son pid ainsi que son propri&eacute;taire.</p>
+
+<p>La commande <b>top</b> permet elle aussi de visualiser les processus, mais 
+
+  elle les affiche par ordre d&eacute;croissant d'activit&eacute;, c'est-&agrave;-dire 
+
+  des plus &quot;gourmandes&quot; en calcul aux moins gourmandes. Pour quitter 
+
+  top, taper <tt>q</tt>.</p>
+
+<p>Un des int&eacute;r&ecirc;ts d'avoir acc&egrave;s &agrave; cette liste de toutes 
+
+  les t&acirc;ches est de pouvoir en tuer. Ainsi, lorsqu'un programme commet une 
+
+  erreur (ou &quot;plante&quot;), est-il parfois impossible de l'arr&ecirc;ter 
+
+  ... Sous Linux, pour <b>arr&ecirc;ter un processus</b>, il existe des solutions. 
+
+  La plus &eacute;l&eacute;mentaire consiste &agrave; utiliser la commande <b>kill</b> 
+
+  : </p>
+
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<tt>kill -</tt><i>n &nbsp;&nbsp;pid</i></p>
+
+<p>o&ugrave; <i>pid</i> est le num&eacute;ro du processus &agrave; tuer et o&ugrave; 
+
+  <i>n</i> est un entier valant :</p>
+
+<ul>
+
+  <li>15 : si l'on souhaite que le processus &quot;fasse un peu de rangement&quot; 
+
+    puis termine</li>
+
+  <li>9 : si l'on souhaite arr&ecirc;ter imm&eacute;diatement le processus (attention, 
+
+    c'est efficace mais un peu brutal !)</li>
+
+</ul>
+
+<p>Par exemple, si dans la liste pr&eacute;c&eacute;dente on souhaite que le processus 
+
+  762 termine, on tapera :</p>
+
+<p><tt>&nbsp;&nbsp;kill -15 762&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>(version 
+
+  douce)<br>
+
+  ou<br>
+
+  <tt>&nbsp;&nbsp;kill -9 762&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>(version 
+
+  brutale, au cas o&ugrave; 762 ferait de la r&eacute;sistance !)</p>
+
+<p>Une autre solution consiste &agrave; tuer un processus directement au sein 
+
+  de <b>top</b> : en tapant <tt>k</tt>, on vous demandera le pid du processus 
+
+  &agrave; tuer puis le numero du signal &agrave; envoyer (9 ou 15 voir pr&eacute;c&eacute;demment).</p>
+
+<p>Enfin, citons la commande <b>free</b> qui permet de savoir quelle est l'utilisation 
+
+  de la m&eacute;moire (quantit&eacute; disponible, quantit&eacute; occup&eacute;e 
+
+  ...). Tout ordinateur poss&egrave;de une quantit&eacute; de m&eacute;moire (ou 
+
+  RAM) limit&eacute;e (de nos jours 128Mo &agrave; 512Mo). Lorsque l'on lance 
+
+  des programmes, ceux-ci consomment de la m&eacute;moire (pour &ecirc;tre ex&eacute;cut&eacute;, 
+
+  le fichier lui-m&ecirc;me du programme est charg&eacute; en m&eacute;moire, 
+
+  puis le programme demande la quantit&eacute; de m&eacute;moire n&eacute;cessaire 
+
+  au stockage de ses donn&eacute;es propres). Hors, comme nous l'avons d&eacute;j&agrave; 
+
+  dit, la m&eacute;moire (physique) de l'ordinateur n'est pas extensible ... les 
+
+  puces ont une certaine capacit&eacute;, point &agrave; la ligne. Afin de pouvoir 
+
+  lancer des processus m&ecirc;me lorsqu'il n'y a plus de m&eacute;moire physique 
+
+  disponible, le syst&egrave;me Linux est pourvu de ce que l'on appelle un <b>swap 
+
+  </b>(ou trop plein) qui n'est autre qu'une petite partie du disque dur sur laquelle 
+
+  on pourra aller &eacute;crire le trop-plein d'information (et en particulier, 
+
+  toutes les donn&eacute;es qui ne sont pas en cours d'utilisation). C'est cette 
+
+  quantit&eacute; de place r&eacute;serv&eacute;e sur le disque qui est appel&eacute; 
+
+  <b>swap</b>. La commande free permet &eacute;galement de savoir quelle proportion 
+
+  en est occup&eacute;e.</p>
+
+<p>Un exemple typique est :</p>
+
+<p><tt>bash$ free<br>
+
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;total 
+
+  &nbsp;&nbsp;used &nbsp;&nbsp;free &nbsp;&nbsp;shared &nbsp;&nbsp;buffers &nbsp;&nbsp;cached<br>
+
+  Mem: &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;126836 &nbsp;84340 
+
+  &nbsp;42496 &nbsp;0 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3176 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;43108<br>
+
+  -/+ buffers/cache: &nbsp;&nbsp;&nbsp;38056 &nbsp;88780<br>
+
+  Swap: &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;128480 &nbsp;0 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;128480</tt></p>
+
+<p>La quantit&eacute; de RAM (m&eacute;moire physique) totale est de 126Mo dont 
+
+  84Mo sont utilis&eacute;s et la quantit&eacute; totale de swap est de 128Mo 
+
+  et le swap n'est pas utilis&eacute;. La notion de cache est juste un mani&egrave;re 
+
+  pratique pour Linux d'acc&eacute;l&eacute;rer l'ex&eacute;cution de certains 
+
+  programmes. </p>
+
+<hr>
+
+<h2><a name="Linux1_variables"></a>Les variables en shell</h2>
+
+<p>Le shell, que ce soit csh ou sh, ne doit pas seulement &ecirc;tre vu comme 
+
+  une fen&ecirc;tre dans laquelle on tape des s&eacute;ries de commandes. C'est 
+
+  un v&eacute;ritable langage de programmation. Il est possible d'&eacute;crire 
+
+  des programmes (ou scripts) en shell dans un fichier, puis d'ex&eacute;cuter 
+
+  ces programmes. Ainsi, </p>
+
+<p><tt>&nbsp;&nbsp;bash$ cat &gt; toto&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>(m&eacute;thode 
+
+  certes un peu rudimentaire pour &eacute;diter un fichier, <tt><br>
+
+  &nbsp;&nbsp;#!/bin/sh&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>&nbsp;mais 
+
+  pour l'instant c'est la seule qui ait &eacute;t&eacute; pr&eacute;sent&eacute;e 
+
+  ...) </p>
+
+<p><tt>&nbsp;&nbsp;echo &quot;hello world !&quot;</tt></p>
+
+<p>&nbsp;&nbsp;<tt>&nbsp;bash$ chmod a+x toto<br>
+
+  &nbsp;&nbsp;bash$ ls -la toto<br>
+
+  &nbsp;&nbsp;-rwxr-xr-x 1 bac bac 32 f&eacute;v 26 15:49 toto*<br>
+
+  &nbsp;&nbsp;bash$ ./toto<br>
+
+  &nbsp;&nbsp;hello world !</tt></p>
+
+<p>Le petit programme shell (qui est ex&eacute;cut&eacute; en sh, c'est pourquoi 
+
+  le fichier commence par <tt>#!/bin/sh</tt>) &eacute;crit (gr&acirc;ce &agrave; 
+
+  <tt>echo</tt>) la phrase &quot;hello world !&quot;. On a ici les premiers rudiments 
+
+  de la syntaxe d'un script. Le fichier est toujours de la forme suivante :</p>
+
+<p><tt>&nbsp;&nbsp;#!nom_programme&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>(o&ugrave; 
+
+  nom_programme peut &ecirc;tre <tt>/bin/bash, /bin/tcsh, /bin/sh, /usr/bin/perl</tt> 
+
+  ...)<tt><br>
+
+  <br>
+
+  &nbsp;&nbsp;commande1<br>
+
+  &nbsp;&nbsp;commande2<br>
+
+  &nbsp;&nbsp;... </tt><br>
+
+  <tt>&nbsp;&nbsp;# commentaire non ex&eacute;cut&eacute;</tt></p>
+
+<p>Apr&egrave;s l'ent&ecirc;te, toute chaine de caract&egrave;res suivant un symbole 
+
+  <tt>&quot;#&quot;</tt> ne sera pas ex&eacute;cut&eacute;e (et sera consid&eacute;r&eacute;e 
+
+  comme un commentaire).</p>
+
+<p>Nous n'allons pas ici trop nous attarder sur les scripts shells, nous nous 
+
+  contenterons de pr&eacute;senter la notion de variables en shell. Comme dans 
+
+  tout langage de programmation, il est possible en shell, de <b>d&eacute;finir 
+
+  des variables</b>. La syntaxe de cette d&eacute;finition d&eacute;pend en fait 
+
+  du shell (sh ou csh). </p>
+
+<h3>Le cas du shell sh/bash.</h3>
+
+<p>En sh ou en bash, une variable globale est d&eacute;finie de la mani&egrave;re 
+
+  suivante : avec la commande <b>export</b></p>
+
+<p>&nbsp;&nbsp;<tt>export</tt> VAR=<i>expr&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</i>(attention 
+
+  pas d'espaces avant ni apr&egrave;s le symbole =)</p>
+
+<p>et le contenu d'une variable VAR est rappel&eacute; par :</p>
+
+<p>&nbsp;&nbsp;<tt>$</tt>VAR</p>
+
+<p>Par exemple :</p>
+
+<p><tt>&nbsp;&nbsp;bash$ export MYVAR=&quot;variable test&quot;<br>
+
+  &nbsp;&nbsp;bash$ echo $MYVAR<br>
+
+  &nbsp;&nbsp;variable test</tt></p>
+
+<p>Pour d&eacute;salouer une variable, on utilisera :</p>
+
+<p>&nbsp;&nbsp;<tt>unset</tt> VAR</p>
+
+<p>Par exemple : </p>
+
+<p><tt>&nbsp;&nbsp;bash$ echo $MYVAR<br>
+
+  &nbsp;&nbsp;variable test<br>
+
+  &nbsp;&nbsp;bash$ unset MYVAR<br>
+
+  &nbsp;&nbsp;bash$ echo $MYVAR<br>
+
+  <br>
+
+  &nbsp;&nbsp;bash$ </tt></p>
+
+<h3>Le cas du shell csh/tcsh.</h3>
+
+<p>En csh ou en tcsh, la d&eacute;claration d'une variable est l&eacute;g&egrave;rement 
+
+  diff&eacute;rente : on utilise la commande <b>setenv</b></p>
+
+<p>&nbsp;&nbsp;<tt>setenv</tt> VAR <i>expr</i></p>
+
+<p>Ainsi l'exemple pr&eacute;c&eacute;dent s'&eacute;crit :</p>
+
+<p><tt>&nbsp;&nbsp;bash$ setenv MYVAR &quot;variable test&quot; <br>
+
+  &nbsp;&nbsp;bash$ echo $MYVAR<br>
+
+  &nbsp;&nbsp;variable test</tt></p>
+
+<p>Pour d&eacute;salouer une variable en tcsh, on utilisera :</p>
+
+<p>&nbsp;&nbsp;<tt>unsetenv</tt> VAR</p>
+
+<h3>Les variables usuelles.</h3>
+
+<p>De nombreuses variables sont d&eacute;finies par d&eacute;faut. D'une mani&egrave;re 
+
+  g&eacute;n&eacute;rale, pour conna&icirc;tre la liste de toutes les variables 
+
+  en cours, il suffit :</p>
+
+<ul>
+
+  <li><u>en sh/bash</u> : de taper<br>
+
+    &nbsp;&nbsp; <tt>export</tt></li>
+
+  <li><u>en csh/tcsh</u> : de taper<br>
+
+    &nbsp;&nbsp;<tt>setenv </tt></li>
+
+</ul>
+
+<p>Par exemple, en shell bash :</p>
+
+<p><tt>&nbsp;&nbsp;bash$ export<br>
+
+  &nbsp;&nbsp;declare -x BASH_ENV=&quot;/home/bac/.bashrc&quot;<br>
+
+  &nbsp;&nbsp;declare -x HISTSIZE=&quot;1000&quot;<br>
+
+  &nbsp;&nbsp;declare -x DISPLAY=&quot;:0.0&quot; </tt><tt><br>
+
+  &nbsp;&nbsp;declare -x HOME=&quot;/home/bac&quot;<br>
+
+  &nbsp;&nbsp;declare -x HOSTNAME=&quot;thundera.home&quot;<br>
+
+  &nbsp;&nbsp;declare -x HOSTTYPE=&quot;i586&quot;<br>
+
+  &nbsp;&nbsp;declare -x INPUTRC=&quot;/etc/inputrc&quot;<br>
+
+  &nbsp;&nbsp;declare -x LANG=&quot;fr&quot;<br>
+
+  &nbsp;&nbsp;... <br>
+
+  &nbsp;&nbsp;declare -x MAIL=&quot;/var/spool/mail/bac&quot;<br>
+
+  &nbsp;&nbsp;declare -x MYVAR=&quot;variable test&quot;<br>
+
+  &nbsp;&nbsp;declare -x NLSPATH=&quot;/usr/share/locale/%l/%N&quot;<br>
+
+  &nbsp;&nbsp;declare -x OSTYPE=&quot;linux-gnu&quot;<br>
+
+  &nbsp;&nbsp;declare -x PATH=&quot;/usr/sbin:/usr/local/sbin:/sbin:/usr/local/bin:/bin:/usr/bin:/u<br>
+
+  &nbsp;&nbsp;sr/X11R6/bin:/usr/games:/home/bac/bin&quot; <br>
+
+  &nbsp;&nbsp;declare -x PS1=&quot;bash\\\$ &quot;<br>
+
+  &nbsp;&nbsp;declare -x PWD=&quot;/home/bac&quot;<br>
+
+  &nbsp;&nbsp;declare -x REMOTEHOST=&quot;ikazuchi.home&quot;<br>
+
+  &nbsp;&nbsp;declare -x RPM_INSTALL_LANG=&quot;fr_FR:fr&quot;<br>
+
+  &nbsp;&nbsp;declare -x SECURE_LEVEL=&quot;2&quot;<br>
+
+  &nbsp;&nbsp;declare -x SHELL=&quot;/bin/bash&quot;<br>
+
+  &nbsp;&nbsp;declare -x SHLVL=&quot;1&quot;<br>
+
+  &nbsp;&nbsp;declare -x TERM=&quot;ansi&quot;<br>
+
+  &nbsp;&nbsp;declare -x USER=&quot;bac&quot;<br>
+
+  &nbsp;&nbsp;declare -x USERNAME=&quot;&quot;<br>
+
+  &nbsp;&nbsp;declare -x XAUTHORITY=&quot;/home/bac/.Xauthority&quot;</tt></p>
+
+<p>(on notera que la variable MYVAR que nous venons de d&eacute;finir appara&icirc;t 
+
+  bien dans cette liste). Parmi toutes ces variables, nous allons en pr&eacute;senter 
+
+  quelques-unes des plus utiles :</p>
+
+<ul>
+
+  <li><tt>HOME</tt> : chemin de r&eacute;pertoire de base (o&ugrave; home) de 
+
+    l'utilisateur</li>
+
+  <li><tt>USER</tt> : nom (ou login) de l'utilisateur</li>
+
+  <li><tt><b>PATH</b></tt> : liste des r&eacute;pertoires o&ugrave; le syst&egrave;me 
+
+    recherchera une commande appel&eacute;e (voir ci-dessous).</li>
+
+  <li><tt><b>DISPLAY</b></tt> : adresse du serveur graphique o&ugrave; l'affichage 
+
+    doit se faire (voir <a href="Linux1.html#Linux1_connectdist">Se connecter 
+
+    &agrave; distance</a>).</li>
+
+  <li><tt>HOSTNAME</tt> : nom de la machine sur laquelle on travaille</li>
+
+  <li><tt>PWD</tt> : nom du r&eacute;pertoire courant (c'est cette variable qui 
+
+    est lue par la commande <tt>pwd</tt>)</li>
+
+  <li><tt>TERM</tt> : type de terminal utilis&eacute; (peut &ecirc;tre <tt>ansi</tt>, 
+
+    <tt>vt100</tt>, <tt>xterm</tt> ...)</li>
+
+  <li><tt>SHELL</tt> : nom du shell couramment utilis&eacute;</li>
+
+</ul>
+
+<p>Mettons une second l'accent sur la variable <tt><b>PATH</b></tt> qui est l'une 
+
+  des variables essentielles au shell. Lorsque l'utilisateur tape une commande, 
+
+  celle-ci correspond &agrave; un programme stock&eacute; quelque part sur le 
+
+  disque. Or, pour pouvoir ex&eacute;cuter cette commande, le syst&egrave;me doit 
+
+  pouvoir la retrouver ... la variable <tt><b>PATH</b></tt> contient une liste 
+
+  de noms de r&eacute;pertoires (s&eacute;par&eacute;s par &quot;:&quot;) qui 
+
+  seront parcouru dans l'ordre &agrave; la recherche de la commande requise.</p>
+
+<p><tt>&nbsp;&nbsp;bash$ which emacs<br>
+
+  &nbsp;&nbsp;/usr/bin/emacs<br>
+
+  &nbsp;&nbsp;bash$ unset PATH<br>
+
+  &nbsp;&nbsp;bash$ which emacs<br>
+
+  &nbsp;&nbsp;bash: which: Aucun fichier ou r&eacute;pertoire de ce type</tt></p>
+
+<p>L'exemple est clair ...</p>
+
+<hr>
+
+<h2><a name="Linux1_configuration"></a>La configuration du shell</h2>
+
+<p>Il est possible pour chaque utilisateur de configurer le shell qu'il utilise 
+
+  (bash ou tcsh), c'est-&agrave;-dire entre autre :</p>
+
+<ul>
+
+  <li>de modifier automatiquement des variables telles que <tt>PATH ...</tt></li>
+
+  <li>de se cr&eacute;er des raccourcis (appel&eacute;s <b>alias</b>)</li>
+
+</ul>
+
+<p>Pour cela, chaque utilisateur a dans son r&eacute;pertoire racine (<tt>$HOME</tt>) 
+
+  des <b>fichiers de configuration</b> appel&eacute;s :</p>
+
+<ul>
+
+  <li><tt>.bash_profile</tt> et <tt>.bashrc</tt> (en bash)</li>
+
+  <li><tt>.login</tt> et <tt>.tcshrc</tt> (en tcsh)</li>
+
+</ul>
+
+<p>Le <tt>.bash_profile</tt> comme le <tt>.login</tt> sont ex&eacute;cut&eacute;s 
+
+  lorsque l'utilisateur se logge tandis que le <tt>.bashrc</tt> et le <tt>.tcshrc</tt> 
+
+  sont ex&eacute;cut&eacute;s &agrave; chaque lancement d'un nouveau terminal 
+
+  ou d'un nouveau shell. Savoir si l'on placera une commande dans le premier ou 
+
+  le second de ces fichiers d&eacute;pend donc du moment o&ugrave; l'on souhaite 
+
+  que ladite commande soit ex&eacute;cut&eacute;e (une fois pour toute ou &agrave; 
+
+  chaque lancement d'un nouveau shell).</p>
+
+<p>Nous ne d&eacute;crirons ici que deux des modifications principales que l'on 
+
+  peut apporter &agrave; ce fichier : la modification de la variable <tt>PATH</tt> 
+
+  et la cr&eacute;ation d'alias.</p>
+
+<h3>Modifier la variable <tt>PATH</tt>.</h3>
+
+<p>Si l'on a, par exemple, install&eacute; un programme dans son propre home, 
+
+  on peut souhaiter inclure le chemin de ce programme dans le recherche faite 
+
+  par le shell au moment o&ugrave; une commande est appel&eacute;e. Pour cela, 
+
+  il suffit d'ajouter le r&eacute;pertoire (disons <tt>/home/guest/bin</tt>) &agrave; 
+
+  la liste de chemins contenus dans la variable <tt>PATH</tt>.</p>
+
+<p>Si l'on souhaite ajouter ce chemin en d&eacute;but de recherche (et donc en 
+
+  t&ecirc;te de liste) de mani&egrave;re &agrave; &ecirc;tre s&ucirc;r que si 
+
+  une autre commande du syst&egrave;me porte le m&ecirc;me nom, ce soit bien le 
+
+  programme de <tt>/home/guest/bin</tt> qui soit appel&eacute;, on choisira (en 
+
+  bash) :</p>
+
+<p><tt>&nbsp;&nbsp;export PATH=/home/guest/bin:$PATH</tt></p>
+
+<p>Si l'on souhaite inclure <tt>/home/guest/bin</tt> en fin de recherche (et donc, 
+
+  en fin de liste), on choisira :</p>
+
+<p><tt>&nbsp;&nbsp;export PATH=${PATH}:/home/guest/bin</tt></p>
+
+<p>Les accolades entourant la variable <tt>PATH</tt> permettent de bien la d&eacute;limiter 
+
+  (pour que le shell ne confonde pas ce &agrave; quoi le $ s'applique de la suite 
+
+  de la chaine de caract&egrave;res).</p>
+
+<h3>Cr&eacute;er un alias.</h3>
+
+<p>Les alias sont en quelque sorte des raccourcis d&eacute;finis par l'utilisateur. 
+
+  Typiquement, il peut &ecirc;tre souhaitable que les commandes telles que <tt>rm</tt>, 
+
+  <tt>cp</tt>, et <tt>mv</tt> soient toujours appel&eacute;es avec l'option <tt>&quot;-i&quot;</tt> 
+
+  c'est-&agrave;-dire, de mani&egrave;re interactive (tout &eacute;crasement ou 
+
+  suppression n&eacute;cessite alors une confirmation pr&eacute;alable). On souhaiterait 
+
+  donc que l'emploi de <tt>rm</tt> appelle en fait <tt>rm -i</tt>. Pour cela, 
+
+  on peut mettre dans le fichier .bash_profile les alias suivant :</p>
+
+<p><tt>&nbsp;&nbsp;alias rm='rm -i'<br>
+
+  &nbsp;&nbsp;alias mv='mv -i'<br>
+
+  &nbsp;&nbsp;alias cp='cp -i'</tt></p>
+
+<p>Comme c'&eacute;tait le cas pour les variables, l'appel de la commande <tt>alias</tt> 
+
+  sans argument renvoit la liste de tous les alias d&eacute;finis :</p>
+
+<p><tt>&nbsp;&nbsp;bash$ alias<br>
+
+  &nbsp;&nbsp;alias ..='cd ..'<br>
+
+  &nbsp;&nbsp;alias cd..='cd ..'<br>
+
+  &nbsp;&nbsp;alias cp='cp -i'<br>
+
+  &nbsp;&nbsp;alias d='ls'<br>
+
+  &nbsp;&nbsp;alias l='ls'<br>
+
+  &nbsp;&nbsp;alias ll='ls -la'<br>
+
+  &nbsp;&nbsp;alias ls='ls -F --color=auto'<br>
+
+  &nbsp;&nbsp;alias m='mount /mnt/floppy'<br>
+
+  &nbsp;&nbsp;alias mv='mv -i'<br>
+
+  &nbsp;&nbsp;alias rd='rmdir'<br>
+
+  &nbsp;&nbsp;alias rm='rm -i'<br>
+
+  &nbsp;&nbsp;alias s='cd ..'<br>
+
+  &nbsp;&nbsp;alias u='umount /mnt/floppy'</tt></p>
+
+<hr>
+
+<h2><a name="Linux1_connectdist"></a>Se connecter &agrave; distance</h2>
+
+<p>Comme nous l'avons d&eacute;j&agrave; dit, le syst&egrave;me Linux est multit&acirc;ches 
+
+  et multiutilisateurs. Diff&eacute;rents processus (ou programmes) sont actifs 
+
+  simultan&eacute;ment pouvant appartenir &agrave; diff&eacute;rents utilisateurs. 
+
+  Mais me direz-vous : <i>comment un utilisateur qui n'est pas sur la machine 
+
+  peut-il bien lancer un programme ?</i></p>
+
+<p>En fait, le syst&egrave;me Linux offre diff&eacute;rents m&eacute;thodes permettant 
+
+  de se connecter (ou de lancer des programmes &agrave; distance). Les principales 
+
+  possibilit&eacute;s, que nous allons maintenant pr&eacute;senter, sont les suivantes 
+
+  :</p>
+
+<ul>
+
+  <li>se connecter &agrave; distance via <b>telnet</b>, <b>rlogin</b> ou <b>ssh</b></li>
+
+  <li>lancer un <b>programme graphique &agrave; distance</b></li>
+
+  <li>envoyer et r&eacute;cup&eacute;rer des fichiers &agrave; distance via <b>ftp</b></li>
+
+</ul>
+
+<h3>Utiliser telnet, rlogin et ssh.</h3>
+
+<p>Ces trois commandes sont des moyen d'acc&eacute;der &agrave; distance &agrave; 
+
+  une console (ie. un shell). Cela permet, de quelque endroit que ce soit, de 
+
+  pouvoir lancer des programmes (en tapant des commandes shell) sur une machine 
+
+  - m&ecirc;me tr&egrave;s &eacute;loign&eacute;e - comme si on y &eacute;tait. 
+
+  La syntaxe de ces diff&eacute;rentes commandes est la suivante :</p>
+
+<p><tt>&nbsp;&nbsp;telnet </tt><i>nom_machine</i></p>
+
+<p><tt>&nbsp;&nbsp;rlogin -l </tt><i>login</i> &nbsp;&nbsp;<i>nom_machine</i></p>
+
+<p><tt>&nbsp;&nbsp;ssh -l </tt><i>login </i>&nbsp;&nbsp;<i>nom_machine</i></p>
+
+<p>Quelles sont alors les diff&eacute;rences entre ces trois commandes : </p>
+
+<ul>
+
+  <li>entre <b>telnet</b> et<b> rlogin </b>: en fait ce sont tout simplement des 
+
+    programmes diff&eacute;rents qui remplissent la m&ecirc;me fonction. Selon 
+
+    les machine, l'un ou l'autre de ces services pourra &ecirc;tre disponible 
+
+    (ou les deux ...)</li>
+
+  <li><b>ssh</b> quant &agrave; lui est une <b>version s&eacute;curis&eacute;e</b> 
+
+    de telnet et rlogin : toutes les information qui transiteront sur le r&eacute;seau, 
+
+    durant votre connexion, entre votre machine et la machine distante seront 
+
+    crypt&eacute;es (et en premier lieu, votre password qui vous sera demand&eacute; 
+
+    en d&eacute;but de connexion). C'est pourquoi les commandes telnet et rlogin, 
+
+    de nos jours, sont consid&eacute;r&eacute;es comme des commandes sensibles 
+
+    au piratage : il n'est pas tr&egrave;s difficile - avec un peu de savoir faire 
+
+    - d'&eacute;couter ce qui passe sur une ligne et donc de r&eacute;cup&eacute;rer 
+
+    toutes les information qui y circulent (logins, passwords, num&eacute;ros 
+
+    de carte bleue ...)</li>
+
+</ul>
+
+<p>Une fois connect&eacute;s via l'une de ces commandes, vous avez acc&egrave;s 
+
+  &agrave; un shell sur la machine distante et vous pouvez travailler comme si 
+
+  vous &eacute;tiez dans une xterm ou une console locale.</p>
+
+<h3>Lancer un programme graphique &agrave; distance.</h3>
+
+<p>L'op&eacute;ration pr&eacute;c&eacute;dente permet de lancer un shell &agrave; 
+
+  distance mais pas de lancer - &agrave; partir de ce dernier - des programmes 
+
+  graphiques (type Netscape, emacs, kword&nbsp;...). Pour pouvoir lancer de tels 
+
+  programmes, il va falloir travailler un peu.</p>
+
+<p>Le probl&egrave;me est le suivant : lorsque vous obtenez un shell sur une machine 
+
+  distante (disons <i>pc_loin</i>), les fichiers de configuration de cette machine 
+
+  (c'est-&agrave;-dire le <tt>.bashrc</tt> et le <tt>.bash_profile</tt>) sont 
+
+  ex&eacute;cut&eacute;s. Par cons&eacute;quent, l'&eacute;cran par d&eacute;faut 
+
+  sur lequel tout programme graphique essayera de s'afficher est celui de <i>pc_loin</i> 
+
+  et non celui sur lequel vous vous trouvez actuellement ... Il va donc falloir 
+
+  rem&eacute;dier &agrave; cela. Pour cela nous allons :</p>
+
+<ul>
+
+  <li>dire au shell distant qu'il devra lancer les programmes graphiques non sur 
+
+    l'&eacute;cran de <i>pc_loin</i> mais sur le v&ocirc;tre,</li>
+
+  <li>pour des raisons de s&eacute;curit&eacute;, il est &eacute;vident qu'il 
+
+    est impossible d'acc&eacute;pter que n'importe quelle machine distante puisse 
+
+    afficher des choses sur votre &eacute;cran : il va donc falloir accorder un 
+
+    acc&egrave;s particulier &agrave; <i>pc_loin </i>sur votre &eacute;cran.</li>
+
+</ul>
+
+<p>Pour modifier l'&eacute;cran par d&eacute;faut d'affichage des programmes graphiques, 
+
+  il suffit de modifier la variable <tt>DISPLAY</tt>. Si je suis sur un machine 
+
+  nomm&eacute;e <i>pc_ici</i>, je taperai donc dans ma connexion telnet (ou rlogin 
+
+  ou ssh) :</p>
+
+<p><tt>&nbsp;&nbsp;export</tt> <tt>&nbsp;DISPLAY=</tt><i>pc_ici</i><tt>:0<br>
+
+  </tt>ou (en tcsh)<tt><br>
+
+  &nbsp;&nbsp;setenv&nbsp;DISPLAY </tt><i>pc_ici</i><tt>:0 </tt></p>
+
+<p>le <tt>:0 </tt>correspond &agrave; un num&eacute;ro d'&eacute;cran sur le pc 
+
+  local (disons que le syst&egrave;me Linux permet &eacute;galement de g&eacute;rer 
+
+  simultan&eacute;ment plusieurs &eacute;crans virtuels sur un m&ecirc;me PC ... 
+
+  mais cela est compliqu&eacute; et pas tr&egrave;s important ...)</p>
+
+<p>Maintenant, pour autoriser pc_loin &agrave; acc&eacute;der &agrave; l'&eacute;cran 
+
+  de pc_ici, il suffit d'ouvrir un shell sur pc_ici (type xterm ...) et de taper 
+
+  :</p>
+
+<p><tt>&nbsp;&nbsp;xhost + </tt><i>pc_loin</i></p>
+
+<p>ce qui signifie que <i>pc_loin</i> est ajout&eacute; aux h&ocirc;tes autoris&eacute;s 
+
+  &agrave; acc&eacute;der au serveur graphique sur <i>pc_ici</i>.</p>
+
+<p>Et voila, dans votre connexion telnet (ou autre), vous devriez maintenant pouvoir 
+
+  lancer Netscape ...</p>
+
+<p><b><u>Attention :</u></b></p>
+
+<p><i>il se peut que malgr&eacute; cette op&eacute;ration, il vous soit impossible 
+
+  de lancer des programmes graphiques. En effet, pour des questions de s&eacute;curit&eacute;, 
+
+  certains sites refusent que des &quot;donn&eacute;es graphiques&quot; transitent 
+
+  sur leur r&eacute;seau. Dans ce cas il n'y a aucune solution si ce n'est celle 
+
+  d'en discuter avec votre administrateur syst&egrave;me.</i></p>
+
+<h3>R&eacute;cup&eacute;rer ou envoyer des fichiers &agrave; distance.</h3>
+
+<p>G&eacute;n&eacute;ralement, toute machine Linux (ou Unix) &eacute;tant utilis&eacute;e 
+
+  comme serveur est munie d'un service appel&eacute; <b>ftp</b> (file transfer 
+
+  protocol) qui va permettre de faire transiter des fichiers entre machines distantes.</p>
+
+<p>La commande <tt>ftp</tt> permet de se connecter &agrave; une machine distante 
+
+  (disons toujours <i>pc_loin</i>) pour envoyer ou r&eacute;cup&eacute;rer des 
+
+  fichiers. En fait, pour &ecirc;tre tout &agrave; fait pr&eacute;cis, le <tt>ftp</tt> 
+
+  est un protocole, et il existe de nombreux programmes permettant de le manipuler 
+
+  :</p>
+
+<ul>
+
+  <li>la commande de base <tt>ftp</tt></li>
+
+  <li>les programme (en mode texte) <tt>ncftp</tt> et <tt>sftp</tt> (l'&eacute;quivalent 
+
+    de <tt>ssh</tt> pour le protocole <tt>ftp</tt>)</li>
+
+  <li><tt>kftp</tt> et <tt>gftp</tt> (en mode graphique) : qui sont bien s&ucirc;r 
+
+    plus simples &agrave; utiliser ...</li>
+
+</ul>
+
+<p>Il est inutile de parler ici de <tt>kftp</tt> et <tt>gftp</tt> qui sont tr&egrave;s 
+
+  intuitif compte-tenu de leur interface graphique ... Nous nous contenterons 
+
+  donc de donner quelques &eacute;l&eacute;ment concernant <tt>ftp</tt> et <tt>ncftp</tt> 
+
+  (dont les commandes de base sont identiques).</p>
+
+<p>Pour &eacute;tablir la connexion :</p>
+
+<p><tt>&nbsp;&nbsp;ftp </tt><i>nom_machine</i>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(le 
+
+  login et la passwd vous seront alors demand&eacute;s)</p>
+
+<p> <tt>&nbsp;&nbsp;ncftp -u </tt><i>login &nbsp;nom_machine</i>&nbsp;&nbsp;(le 
+
+  passwd sera alors demand&eacute;)</p>
+
+<p>Les commandes de base sont alors :</p>
+
+<ul>
+
+  <li><tt>cd</tt>, <tt>ls</tt>, <tt>pwd</tt> (comme en shell)</li>
+
+  <li><tt>lcd</tt> (pour changer de r&eacute;pertoire local)</li>
+
+  <li><tt>get </tt><i>nom_fichier</i> (pour revevoir un fichier)</li>
+
+  <li><tt>put </tt><i>nom_fichier</i> (pour envoyer un fichier)</li>
+
+</ul>
+
+<p>Et pour le reste des commandes : il y a le <b>manuel</b> ! (<tt>man ftp</tt>, 
+  <tt>man ncftp</tt> ...)</p>
+<p> <img src="fleche.gif" width="40" height="30" align="absmiddle"> <a href="Exercices.html#exercice1" target="_self">Exercice1</a></p>
+<p><img src="fleche.gif" width="40" height="30" align="absmiddle"> <a href="Exercices.html#exercice2" target="_self">Exercice2</a></p>
+<p><img src="fleche.gif" width="40" height="30" align="absmiddle"> <a href="Exercices.html#exercice3" target="_self">Exercice3</a></p>
+<hr>
+<p>&nbsp;</p>
+</body>
+
+</html>
+

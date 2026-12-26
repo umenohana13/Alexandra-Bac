@@ -1,0 +1,98 @@
+<html>
+
+<head>
+
+<title>Untitled Document</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+
+</head>
+
+
+
+<body bgcolor="#FFFFFF">
+
+<p align="center"><font size="+4"><b><u>Pr&eacute;sentation de Linux</u></b></font></p>
+<hr>
+<p>Le syst&egrave;me d'exploitation <b>Linux</b> est un <b>Unix</b> libre qui 
+  a &eacute;t&eacute; initialement d&eacute;velopp&eacute; pour les PC. Il est 
+  ici important de donner quelques pr&eacute;cisions sur ce que l'on appelle un 
+  logiciel <b>libre</b> : contrairement aux id&eacute;es re&ccedil;u, un logiciel 
+  libre n'est pas un logiciel gratuit, mais un logiciel dont les sources sont 
+  fournis. </p>
+<p>Apr&egrave;s avoir vu ses balbutiements dans les ann&eacute;es 90, Linux tend 
+  maintenant &agrave; &quot;devenir grand public&quot;. Ses principales caract&eacute;ristiques 
+  sont grossi&egrave;rement les suivantes :</p>
+
+<ul>
+  <li>syst&egrave;me <b>multit&acirc;ches</b> (c'est-&agrave;-dire que de nombreux 
+    programmes peuvent &ecirc;tre ex&eacute;cut&eacute;s de mani&egrave;re simultan&eacute;e). 
+    Ainsi, il vous est possible simultan&eacute;ment, de r&eacute;cup&eacute;rer 
+    votre mail, de copier un fichier sur disquette pendant que vous tapez un texte 
+    en &eacute;coutant de la musique. Contrairement &agrave; de nombreux syst&egrave;mes, 
+    Unix a toujours &eacute;t&eacute; multit&acirc;ches.</li>
+  <li>syst&egrave;me <b>multiutilisateurs</b> (c'est-&agrave;-dire que plusieurs 
+    utilisateurs peuvent utiliser la machine simultan&eacute;ment, et ce, en utilisant 
+    ce que l'on appelle des connexions &agrave; distance).</li>
+  <li>syst&egrave;me muni de <b>propri&eacute;t&eacute;s</b> et de <b>permissions</b> 
+    (un fichier tout comme une t&acirc;che active ont un propri&eacute;taire, 
+    et un utilisateur n'a aucun acc&egrave;s &agrave; des fichiers qui ne lui 
+    appartiennent pas - et en particulier aux fichiers syst&egrave;me).</li>
+</ul>
+<p>Nous ne nous attarderons pas tr&egrave;s longtemps sur l'architecture m&ecirc;me 
+  du syst&egrave;me, cependant, il est bon d'avoir quelques notions de bases de 
+  mani&egrave;re &agrave; &ecirc;tre conscient de la &quot;couche &agrave; laquelle 
+  on s'adresse&quot; et &agrave; ne pas tout confondre. Le syst&egrave;me Linux, 
+  comme tout syst&egrave;me d'exploitation a une structure &quot;en couches&quot; 
+  que l'on peut repr&eacute;senter sch&eacute;matiquement de la mani&egrave;re 
+  suivante :</p>
+<p align="center"><img src="Arch.gif" width="250" height="335" align="middle"></p>
+<p>&nbsp;</p>
+<p>Le noyau Linux est le coeur du syst&egrave;me : c'est lui qui, &agrave; proprement 
+  parler, fait marcher la machine. Il g&egrave;re les diff&eacute;rents composants 
+  de l'ordinateur (processeur, m&eacute;moire, p&eacute;riph&eacute;riques ...), 
+  ex&eacute;cute les programmes ... Mais il ne faut pas confondre ce noyau Linux 
+  avec les belles fen&ecirc;tres graphiques que l'on voit &agrave; l'&eacute;cran. 
+  Sous Linux, &agrave; la diff&eacute;rence de Windows o&ugrave; tout est m&eacute;lang&eacute;, 
+  <b>ce n'est pas le noyau qui se charge de l'interface graphique</b>. Pour cela, 
+  il y a :</p>
+<ul>
+  <li>le <b>serveur X</b> (ou serveur graphique) : qui se charge de passer en 
+    mode graphique, d'avoir des fen&ecirc;tres et de les g&eacute;rer.</li>
+  <li>le <b>window manager</b> (ou GUI, Graphic User Interface) : qui est la partie 
+    interface utilisateur (c'est le programme qui va fournir &agrave; l'utilisateur 
+    un bureau et des facilit&eacute;s pour lancer diff&eacute;rents programmes). 
+    Parmi tous les window manager, il y a <b>KDE</b>, <b>Gnome</b>, WindowMaker, 
+    Afterstep ...</li>
+</ul>
+<p>Ce dont nous allons nous occuper dans la suite appartiendra aux couches les 
+  plus externes, c'est-&agrave;-dire, celles des programmes.</p>
+<p>Enfin, il est important de bien distinguer le <b>noyau Linux</b> d'une <b>distribution 
+  Linux</b> (qui contient le noyau + le serveur graphique + de nombreux paquetages 
+  de programmes divers et vari&eacute;s). Ainsi, parler du linux de Suze ou Mandrake 
+  n'a aucun sens. Il n'existe qu'un noyau Linux (d&eacute;velopp&eacute; par divers 
+  programmeurs r&eacute;unis autour de Linus Torvalds, le cr&eacute;ateur du syst&egrave;me 
+  Linux), en revanche, il existe une multitude de distributions Linux (Redhat, 
+  Mandrake, Debian, Slackware, Suze et autre Caldera ...) qui diff&egrave;rent 
+  les unes des autres par les programmes ou utilitaires de configuration qu'elles 
+  incluent.</p>
+<p>Notons enfin que, traditionnellement, Unix est un syst&egrave;me de d&eacute;veloppement 
+  d'applications, donc il dispose de nombreux outils de d&eacute;veloppements 
+  : langages de programmation, outils de manipulation de fichiers, &eacute;diteurs, 
+  documentations, &eacute;norme stock de librairies, etc. Le prix &agrave; payer 
+  est que g&eacute;n&eacute;ralement, le syst&egrave;me s'adresse &agrave; des 
+  informaticiens ce qui le rend un peu &eacute;sot&eacute;rique pour le grand 
+  public (mais &ccedil;a s'am&eacute;liore avec l'apparition des environnements 
+  de bureau).</p>
+<p>L'exemple de TeX/LaTeX est embl&eacute;matique : c'est l'un des meilleurs formateurs 
+  de texte existants, qui est sous-utilis&eacute; car Knuth - son concepteur - 
+  a d&eacute;lib&eacute;r&eacute;ment n&eacute;glig&eacute; l'aspect interface 
+  utilisateur.</p>
+<p>Pour un point de vue typique, assez litt&eacute;raire (et en anglais) sur cet 
+  aspect &eacute;sot&eacute;rique, voir &quot;<a href="Links.html#link_begcomline" target="_self">In 
+  the beginning was the command line</a>&quot;.<br>
+</p>
+</body>
+
+</html>
+

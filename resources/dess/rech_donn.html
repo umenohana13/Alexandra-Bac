@@ -1,0 +1,544 @@
+<html>
+<head>
+<title>Untitled Document</title>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+</head>
+
+<body bgcolor="#FFFFFF" text="#000000">
+
+<p align="center"><font size="+4"><u><b>Les bases du formatage de textes</b></u></font></p>
+<p align="left">&nbsp;</p>
+<p align="left">Dans cette partie, nous allons traiter les bases du formatage 
+  de textes. Dans une premi&egrave;re partie, nous verrons comment rechercher 
+  des cha&icirc;nes de caract&egrave;res fixes gr&acirc;ce &agrave; la commande 
+  <b>grep</b>, puis nous aborderons la question centrale des <b>expressions r&eacute;guli&egrave;res</b>. 
+  Enfin, nous utiliserons des expressions r&eacute;guli&egrave;res pour faire 
+  des recherches au moyen de <b>grep</b> et de <b>egrep</b>.</p>
+<hr>
+<a name="rech_chaine"></a>
+<table width="75%" border="1" align="center">
+  <tr>
+    <td bgcolor="#EEEEEE"> 
+      <h1 align="center">Rechercher des cha&icirc;nes de caract&egrave;res</h1>
+    </td>
+  </tr>
+</table>
+<hr>
+<p>Dans cette partie, nous allons donner un aper&ccedil;u de la recherche de cha&icirc;nes 
+  de caract&egrave;res fixes dans un texte. Comme nous l'avons d&eacute;j&agrave; 
+  vu dans notre <a href="Linux1.html#Linux1_recherche1">introduction au shell</a>, 
+  la commande <b>grep</b> permet de rechercher un mot ou une phrase dans un ensemble 
+  de fichiers et renvoit toutes les lignes contenant la cha&icirc;ne.</p>
+<p>Pour chercher une cha&icirc;ne (disons <tt>&quot;new&quot;</tt>) dans un fichier 
+  (disons <tt>/usr/share/dict/words</tt>), on utilisera :</p>
+<blockquote>
+  <p><tt>bash$ grep 'new' /usr/share/dict/words<br>
+    Agnew<br>
+    anew<br>
+    knew<br>
+    new<br>
+    newborn<br>
+    newcomer<br>
+    newcomers<br>
+    newer<br>
+    newest<br>
+    newly<br>
+    newlywed<br>
+    newness<br>
+    newscast<br>
+    newsgroup<br>
+    newsletter<br>
+    newsletters<br>
+    newsman<br>
+    newsmen<br>
+    newspaper<br>
+    newspapers<br>
+    newsstand<br>
+    newt<br>
+    renew<br>
+    renewable<br>
+    renewal<br>
+    renewed<br>
+    renewer<br>
+    renewing<br>
+    renews<br>
+    sinew<br>
+    sinews<br>
+    sinewy </tt></p>
+</blockquote>
+<p>On notera &eacute;galement que l'on peut passer &agrave; la commande grep une 
+  liste de fichiers, par exemple :</p>
+<blockquote>
+  <p><tt>bash$ grep 'new' /usr/share/dict/words /usr/share/dict/words2<br>
+    bash$ grep 'new' /usr/share/dict/words/*</tt></p>
+</blockquote>
+<p>Maintenant, si l'on recherche la cha&icirc;ne &quot;New&quot; (et non plus 
+  &quot;new&quot;), on obtient :</p>
+<blockquote> 
+  <p><tt>bash$ grep 'New' /usr/share/dict/words<br>
+    Newark<br>
+    Newbold<br>
+    Newbury<br>
+    Newburyport<br>
+    Newcastle<br>
+    Newell<br>
+    Newfoundland<br>
+    Newman<br>
+    Newmanize<br>
+    Newmanizes<br>
+    Newport<br>
+    Newsweek<br>
+    Newsweekly<br>
+    Newton<br>
+    Newtonian</tt></p>
+</blockquote>
+<p>La commande grep fait donc une <i>diff&eacute;rence entre les majuscules et 
+  les minuscules</i>, on dit qu'elle est &quot;<b>case sensitive</b>&quot;. </p>
+<p>L'<b>option -i</b> (pour <b>i</b>nsensitive) a pr&eacute;cis&eacute;ment pour 
+  but de dire &agrave; grep de <i>ne pas distinguer majuscules et minuscules</i> 
+  :</p>
+<blockquote>
+  <p><tt>bash$ grep -i 'new' /usr/share/dict/words<br>
+    Agnew<br>
+    anew<br>
+    knew<br>
+    new<br>
+    Newark<br>
+    Newbold<br>
+    newborn<br>
+    Newbury<br>
+    Newburyport<br>
+    Newcastle<br>
+    newcomer<br>
+    newcomers<br>
+    Newell<br>
+    newer<br>
+    newest<br>
+    Newfoundland<br>
+    newly<br>
+    newlywed<br>
+    Newman<br>
+    Newmanize<br>
+    Newmanizes<br>
+    newness<br>
+    Newport<br>
+    NeWS<br>
+    newscast<br>
+    newsgroup<br>
+    newsletter<br>
+    newsletters<br>
+    newsman<br>
+    newsmen<br>
+    newspaper<br>
+    newspapers<br>
+    newsstand<br>
+    Newsweek<br>
+    Newsweekly<br>
+    newt<br>
+    Newton<br>
+    Newtonian<br>
+    renew<br>
+    renewable<br>
+    renewal<br>
+    renewed<br>
+    renewer<br>
+    renewing<br>
+    renews<br>
+    sinew<br>
+    sinews<br>
+    sinewy</tt></p>
+</blockquote>
+<p>Par ailleurs, il est parfois souhaitable de rechercher un mot exact (et pas 
+  seulement un mot contenant une certaine cha&icirc;ne de caract&egrave;res).</p>
+<p>L'<b>option -w</b> (pour <b>w</b>ord) permet de dire &agrave; grep de ne rechercher 
+  que les <i>mots correspondant &agrave; une cha&icirc;ne donn&eacute;e</i> :</p>
+<blockquote>
+  <p><tt>bash$ grep -w 'new' /usr/share/dict/words<br>
+    new</tt></p>
+</blockquote>
+<p>De mani&egrave;re &agrave; retrouver plus facilement les occurrences de la 
+  cha&icirc;ne de caract&egrave;res, il est parfois souhaitable que grep indique 
+  le num&eacute;ro de ligne de chacune de ses sorties. </p>
+<p>L'<b>option -n</b> (pour <b>n</b>umber) permet de dire &agrave; grep de faire 
+  <i>figurer le num&eacute;ro de ligne devant ses r&eacute;ponses</i> :</p>
+<blockquote>
+  <p><tt>bash$ grep -n 'news' /usr/share/dict/words<br>
+    27709:newscast<br>
+    27710:newsgroup<br>
+    27711:newsletter<br>
+    27712:newsletters<br>
+    27713:newsman<br>
+    27714:newsmen<br>
+    27715:newspaper<br>
+    27716:newspapers<br>
+    27717:newsstand<br>
+    34196:renews<br>
+    37481:sinews<br>
+    bash$ grep -ni 'news' /usr/share/dict/words<br>
+    27708:NeWS<br>
+    27709:newscast<br>
+    27710:newsgroup<br>
+    27711:newsletter<br>
+    27712:newsletters<br>
+    27713:newsman<br>
+    27714:newsmen<br>
+    27715:newspaper<br>
+    27716:newspapers<br>
+    27717:newsstand<br>
+    27718:Newsweek<br>
+    27719:Newsweekly<br>
+    34196:renews<br>
+    37481:sinews</tt></p>
+</blockquote>
+<p>Parfois, on ne souhaite pas savoir o&ugrave; se trouvent les occurences d'une 
+  cha&icirc;ne de caract&egrave;res dans un fichier, mais seulement leur nombre.</p>
+<p>L'<b>option -c</b> (pour <b>c</b>ount) permet de dire &agrave; grep de <i>compter 
+  les occurrences d'une cha&icirc;ne de caract&egrave;res</i> :</p>
+<blockquote>
+  <p><tt>bash$ grep -c 'new' /usr/share/dict/words<br>
+    32<br>
+    bash$ grep -ci 'new' /usr/share/dict/words<br>
+    48</tt></p>
+</blockquote>
+<p>Enfin, on souhaite parfois non pas rechercher mais &eacute;viter une cha&icirc;ne 
+  de caract&egrave;res.</p>
+<p>L'<b>option -v</b> (pour a<b>v</b>oid) permet de s&eacute;l&eacute;ctionner 
+  (ou de compter) les lignes qui <i>ne contiennent pas une cha&icirc;ne de caract&egrave;res</i> 
+  :</p>
+<blockquote>
+  <p><tt>bash$ grep -cvi 'e' /usr/share/dict/words<br>
+    15149</tt></p>
+</blockquote>
+<p>Dans cet exemple, on compte le nombre de lignes de <tt>/usr/share/dict/words</tt> 
+  ne contenant pas les lettre <tt>'e'</tt> et <tt>'E'.</tt></p>
+<p><img src="fleche.gif" width="40" height="30" align="absmiddle"> <a href="Exercices.html#exercice4" target="_self">Exercice 
+  4</a></p>
+<hr>
+<a name="Rech_regexp"></a>
+<table width="75%" border="1" align="center">
+  <tr> 
+    <td bgcolor="#EEEEEE"> 
+      <h1 align="center">Rechercher des expressions r&eacute;guli&egrave;res</h1>
+    </td>
+  </tr>
+</table>
+<hr>
+<h2><a name="Rech_prempas"></a>Premiers pas.</h2>
+<p>Dans la partie pr&eacute;c&eacute;dent, nous avons vu comment rechercher une 
+  cha&icirc;ne de caract&egrave;res dans un fichier ou un ensemble de fichiers. 
+  Ceci-dit, rechercher des cha&icirc;nes de caract&egrave;res ne suffit pas toujours. 
+  On peut &ecirc;tre amen&eacute;s &agrave; rechercher certains &quot;<b>motifs</b>&quot; 
+  (<b>pattern</b> en anglais) :</p>
+<ul>
+  <li>des mots commen&ccedil;ant par <tt>&quot;a&quot;</tt> et se terminant par 
+    <tt>&quot;es&quot;</tt>,</li>
+  <li>des mots commen&ccedil;ant et finissant par un <tt>&quot;s&quot;</tt> et 
+    contenant <tt>&quot;ou&quot;</tt>, </li>
+  <li>des mots ne contenant pas <tt>&quot;ille&quot;</tt></li>
+</ul>
+<p>Aucun de ces cas ne peut &ecirc;tre trait&eacute; en se contentant de rechercher 
+  des cha&icirc;nes de caract&egrave;res. Pour mener &agrave; bien une telle missions, 
+  nous aurons besoin de la notion d'<b>expression r&eacute;guli&egrave;re</b>.</p>
+<p>L'expression r&eacute;guli&egrave;re la plus simple que l'on puisse former 
+  est celle qui d&eacute;crit <i>un caract&egrave;res pris parmi une certaine 
+  liste</i> (on donne pour cela une <b>liste de caract&egrave;res entre <tt>[</tt> 
+  et <tt>]</tt></b>). Par exemple :</p>
+<blockquote>
+  <p><tt>bash$ grep 'Ne[Ww]' /usr/share/dict/words<br>
+    Newark<br>
+    Newbold<br>
+    Newbury<br>
+    Newburyport<br>
+    Newcastle<br>
+    Newell<br>
+    Newfoundland<br>
+    Newman<br>
+    Newmanize<br>
+    Newmanizes<br>
+    Newport<br>
+    NeWS<br>
+    Newsweek<br>
+    Newsweekly<br>
+    Newton<br>
+    Newtonian</tt></p>
+</blockquote>
+<p>Il est alors primordial de comprendre le <b>r&ocirc;le des <tt>' '</tt></b><tt> 
+  </tt>entourant l'expression &agrave; rechercher :</p>
+<blockquote>
+  <p><tt>bash$ echo [tT]est<br>
+    test<br>
+    bash$ echo '[tT]est'<br>
+    [tT]est</tt></p>
+</blockquote>
+<p>Les <tt>' '</tt> sont une sorte de &quot;protection contre le shell&quot; : 
+  ils l'emp&ecirc;chent d'interpr&eacute;ter ses arguments et sont <b>indispensables</b>.</p>
+<p>Le nombre de caract&egrave;res compris dans une liste n'est bien s&ucirc;r 
+  pas limit&eacute; &agrave; deux :</p>
+<blockquote>
+  <p><tt>bash$ grep -w 's[aiueo]me' /usr/share/dict/words<br>
+    same<br>
+    some</tt></p>
+</blockquote>
+<p>Il est par ailleurs possible de sp&eacute;cifier un <b>intervalle de caract&egrave;res</b> 
+  plut&ocirc;t qu'une liste :</p>
+<blockquote>
+  <p><tt>bash$ grep '[0-9]' /usr/share/dict/words<br>
+    Modula-2<br>
+    Modula-3<br>
+    bash$ grep -w '[a-zA-Z]ew' /usr/share/dict/words<br>
+    dew<br>
+    few<br>
+    hew<br>
+    Jew<br>
+    Lew<br>
+    mew<br>
+    new<br>
+    pew<br>
+    sew</tt></p>
+</blockquote>
+<p><u>Remarque :</u> si l'on souhaite rechercher le caract&egrave;re <tt>&quot;-&quot;</tt> 
+  lui-m&ecirc;me, il suffit de le placer en premier dans la liste (dans ce cas 
+  il ne peut pas d&eacute;signer un intervalle) :</p>
+<blockquote> 
+  <p><tt>bash$ grep '[-aiueo]brew' /usr/share/dict/words<br>
+    Hebrew<br>
+    Hebrews<br>
+    home-brew<br>
+    Killebrew</tt></p>
+</blockquote>
+<p>Il est par ailleurs possible de sp&eacute;cifier des expression n&eacute;gative, 
+  c'est-&agrave;-dire, de parler des <b>caract&egrave;res qui ne font pas partie 
+  d'une certaine liste</b>. Par exemple, les caract&egrave;res qui ne sont pas 
+  &eacute;gaux &agrave; &quot;<tt>p</tt>&quot; seront d&eacute;sign&eacute;s par 
+  &quot;<tt>[^p]</tt>&quot; :</p>
+<blockquote>
+  <p><tt>bash$ grep 'a[^p]ple' /usr/share/dict/words<br>
+    ample<br>
+    counterexample<br>
+    counterexamples<br>
+    example<br>
+    examples<br>
+    sample<br>
+    sampled<br>
+    sampler<br>
+    samplers<br>
+    samples<br>
+    trample<br>
+    trampled<br>
+    trampler<br>
+    tramples<br>
+    bash$ grep -w '[a-zA-Z][a-zA-Z]a[^p]ple' /usr/share/dict/words<br>
+    example<br>
+    trample </tt></p>
+</blockquote>
+<p>Le constructeur &quot;<tt>^</tt>&quot; peut &eacute;galement s'appliquer &agrave; 
+  un intervalle :</p>
+<blockquote>
+  <p><tt>bash$ grep '[^a-zA-Z]' /usr/share/dict/words<br>
+    Bhagavad-Gita<br>
+    home-brew<br>
+    Ibero-<br>
+    L'vov<br>
+    Modula-2<br>
+    Modula-3<br>
+    O'Brien<br>
+    O'Connell<br>
+    O'Connor<br>
+    O'Dell<br>
+    O'Donnell<br>
+    O'Dwyer<br>
+    O'Hare<br>
+    O'Leary<br>
+    O'Neill<br>
+    O'Shea<br>
+    O'Sullivan<br>
+    Serbo-<br>
+    Sino-<br>
+    Uruguay'a</tt></p>
+</blockquote>
+<p>L'expression r&eacute;guli&egrave;re &quot;<tt>[^a-zA-Z]</tt>&quot; d&eacute;signant 
+  tout caract&egrave;re non alphab&eacute;tique.</p>
+<p>On notera &eacute;galement que le &quot;joker&quot; <b><tt>'.'</tt></b> d&eacute;signe 
+  <i>n'importe quel caract&egrave;re hormis le retour &agrave; la ligne</i>.</p>
+<h2><a name="Rech_nbrchar"></a>Choisir un nombre de caract&egrave;res.</h2>
+<p>Comme on l'a vu dans l'exemple de &quot;<tt>[a-zA-Z][a-zA-Z]a[^p]ple</tt>&quot;, 
+  rechercher deux occurrences d'un certain caract&egrave;re est un peu fastidieux 
+  ... et rechercher six occurrences de ce m&ecirc;me caract&egrave;re devient 
+  carr&eacute;ment insupportable ! </p>
+<p>Pour parler de <b><i>n</i> occurrences</b>, on placera &quot;\{<i>n</i>\}&quot; 
+  juste apr&egrave;s l'expression r&eacute;guli&egrave;re. Par exemple, pour rechercher 
+  tous les mots contenant 4 voyelles successives, on utilisera l'expression suivante 
+  :</p>
+<blockquote>
+  <p><tt>bash$ grep '[aiueo]\{4\}' /usr/share/dict/words<br>
+    aqueous<br>
+    dequeue<br>
+    dequeued<br>
+    dequeues<br>
+    dequeuing<br>
+    enqueue<br>
+    enqueued<br>
+    enqueues<br>
+    Hawaiian<br>
+    obsequious<br>
+    pharmacopoeia<br>
+    queue<br>
+    queued<br>
+    queueing<br>
+    queuer<br>
+    queuers<br>
+    queues<br>
+    queuing<br>
+    Sequoia</tt></p>
+</blockquote>
+<p>Si l'on souhaite trouver tous les mots comportant une consonne suivie de <b>4 
+  ou 5 voyelles</b> puis d'un &quot;<tt>s</tt>&quot;, on utilisera la variante 
+  :</p>
+<blockquote>
+  <p><tt>bash$ grep '[^aiueoy][aiueo]\{4,5\}s' /usr/share/dict/words<br>
+    aqueous<br>
+    dequeues<br>
+    enqueues<br>
+    obsequious<br>
+    queues</tt></p>
+</blockquote>
+<p>Enfin, si l'on souhaitre parler d'<b>au moins 4 voyelles</b>, on utilisera 
+  :</p>
+<blockquote>
+  <p><tt>bash$ grep '[^aiueoy][aiueo]\{4,\}s' /usr/share/dict/words<br>
+    aqueous<br>
+    dequeues<br>
+    enqueues<br>
+    obsequious<br>
+    queues</tt></p>
+</blockquote>
+<p>De m&ecirc;me, pour caract&eacute;riser au plus 4 voyelles, on utilisera :</p>
+<blockquote>
+  <p><tt>'[aiueo]\{,4\}'</tt></p>
+</blockquote>
+<p>Terminons cette partie par deux constructions pratiques : un certain nombre 
+  de voyelles : <tt>'[aiueo]*'</tt></p>
+<blockquote>
+  <p><tt>bash$ grep 'asc[a-z]*ism' /usr/share/dict/words<br>
+    asceticism<br>
+    fascism</tt></p>
+</blockquote>
+<h2><a name="Rech_debfin"></a>D&eacute;finir le d&eacute;but et la fin d'une ligne.</h2>
+<p>Une caract&eacute;ristique tr&egrave;s pratique de <b>grep</b> est de pouvoir 
+  rechercher des lignes commen&ccedil;ant et finissant par un certain motif. Ainsi, 
+  on pourra rechercher les lignes commen&ccedil;ant par &quot;<tt>lat</tt>&quot; 
+  ou celles finissant par &quot;<tt>ement</tt>&quot; ...</p>
+<p>Pour sp&eacute;cifier le <b>d&eacute;but d'une ligne</b>, on utilise le caract&egrave;re 
+  <tt>&quot;^&quot;</tt> :</p>
+<blockquote>
+  <p><tt>bash$ grep '^latt' /usr/share/dict/words<br>
+    latter<br>
+    latterly<br>
+    lattice<br>
+    lattices</tt></p>
+</blockquote>
+<p><u><i>Attention :</i></u><br>
+  On prendra bien garde de ne pas confondre : &quot;<tt>^[a-z]</tt>&quot; et &quot;<tt>[^a-z]</tt>&quot; 
+  la premi&egrave;re de ces expression d&eacute;signant les lignes commen&ccedil;ant 
+  par une minuscule et la seconde d&eacute;signant les majuscules et les caract&egrave;res 
+  sp&eacute;ciaux. </p>
+<p>De m&ecirc;me, on peut sp&eacute;cifier la fin d'une ligne en utilisant le 
+  caract&egrave;re <tt>&quot;$&quot;</tt> :</p>
+<blockquote>
+  <p><tt>bash$ grep 'pment$' /usr/share/dict/words<br>
+    development<br>
+    equipment<br>
+    redevelopment<br>
+    shipment</tt></p>
+</blockquote>
+<p>Ces deux caract&egrave;res peuvent &ecirc;tre combin&eacute;s : l'expression 
+  r&eacute;guli&egrave;re <tt>'^[yY][a-z]*y$'</tt> d&eacute;signe toutes les lignes 
+  constitu&eacute;es d'un seul mot commen&ccedil;ant par <tt>&quot;y&quot; </tt>ou 
+  <tt>&quot;Y&quot; </tt>et finissant par un <tt>&quot;y&quot;</tt>.</p>
+<h2><a name="Rech_debfinm"></a>D&eacute;finir le d&eacute;but et la fin d'un mot.</h2>
+<p>De m&ecirc;me que l'on peut sp&eacute;cifier le d&eacute;but et/ou la fin d'une 
+  ligne, on peut &eacute;galement sp&eacute;cifier le d&eacute;but et la fin d'un 
+  mot. Les <b>ancres de d&eacute;but et de fin de mot</b> sont respectivement 
+  <tt>'\&lt;'</tt> et <tt>'\&gt;'</tt>.</p>
+<p>Ainsi pour rechercher les mots de /usr/share/dict/words terminant par <tt>'pring'</tt> 
+  : </p>
+<blockquote>
+  <p><tt>bash$ grep 'pring\&gt;' /usr/share/dict/words<br>
+    bedspring<br>
+    offspring<br>
+    spring</tt></p>
+</blockquote>
+<p>et les mots commen&ccedil;ant par <tt>'st' </tt>et terminant par <tt>'ring'</tt> 
+  :</p>
+<blockquote> 
+  <p><tt>bash$ grep '\&lt;st[a-zA-Z]*ring\&gt;' /usr/share/dict/words<br>
+    staggering<br>
+    stammering<br>
+    staring<br>
+    starring<br>
+    steering<br>
+    stirring<br>
+    storing<br>
+    string<br>
+    structuring</tt></p>
+</blockquote>
+<h2><a name="Rech_occur"></a>Enregistrer des occurrences.</h2>
+<p>La derni&egrave;re possibilit&eacute; des expressions r&eacute;guli&egrave;res 
+  que nous allons aborder est celle de l'<b>enregistrement puis du rappel d'occurrences 
+  d'un motif</b>. Comme nous l'avons vu, l'expression '[aiueo][aiueo]' permet 
+  de recherche deux voyelles successives, mais comment rechercher <i>deux voyelles 
+  successives identiques</i> ? Il faut pour cela &ecirc;tre capable de <i>m&eacute;moriser 
+  la premi&egrave;re voyelle, et de tester si la second est identique</i>.</p>
+<p>En utilisant les d&eacute;limiteurs <b>'<tt>\( ... \)</tt>'</b>, on caract&eacute;risera 
+  un motif qui pourra &ecirc;tre rappel&eacute; par la suite. Par exemple, pour 
+  rechercher les mots comportant deux occurrences successives de '<tt>x</tt>', 
+  '<tt>y</tt>' ou '<tt>z</tt>', on utilisera :</p>
+<blockquote>
+  <p><tt>bash$ grep '\([xwy]\)\1' /usr/share/dict/words<br>
+    Exxon</tt></p>
+</blockquote>
+<p>On notera que l'occurrence de '<tt>x</tt>', '<tt>y</tt>' ou '<tt>z</tt>' est 
+  rappel&eacute;e gr&acirc;ce &agrave; <tt><b>'\1'</b></tt>. De m&ecirc;me :</p>
+<blockquote>
+  <p><tt>bash$ grep '\([bcd]\)\([aiueo]\)\1\2' /usr/share/dict/words<br>
+    Ababa<br>
+    bobolink<br>
+    bobolinks<br>
+    coco<br>
+    cocoa<br>
+    coconut<br>
+    coconuts<br>
+    cocoon<br>
+    cocoons<br>
+    cucumber<br>
+    cucumbers<br>
+    Mbabane</tt></p>
+</blockquote>
+<p>Une commande peut utiliser jusqu'&agrave; 9 registres.</p>
+<h2><a name="Rech_special"></a>Rechercher des caract&egrave;res sp&eacute;ciaux.</h2>
+<p>Comme nous l'avons vu, certains caract&egrave;res (comme <tt>'['</tt>, <tt>'.'</tt> 
+  ou <tt>'\'</tt>) ont un statut sp&eacute;cial parmi les expressions r&eacute;guli&egrave;res. 
+  Comment, d&egrave;s-lors, rechercher le caract&egrave;re <tt>'['</tt> dans un 
+  texte ? La solution va &ecirc;tre de <b>prot&eacute;ger ces caract&egrave;res</b> 
+  en les pr&eacute;c&eacute;dant d'un symbole <tt>'\'</tt> :</p>
+<ul>
+  <li>pour rechercher <tt>'['</tt>, on utilisera l'expressions <tt>'\['</tt></li>
+  <li>pour recherche <tt>'.'</tt>, on utilisera l'expression <tt>'\.'</tt></li>
+  <li>pour rechercher <tt>'\('</tt>, on utilisera l'expression <tt>'\\('</tt></li>
+</ul>
+<p>Par exemple :</p>
+<blockquote>
+  <p><tt>bash$ echo -e 'the caracter \( is hard\nto find'<br>
+    the caracter \( is hard<br>
+    to find<br>
+    bash$ echo -e 'the caracter \( is hard\nto find' | grep '\('<br>
+    grep: Unmatched ( or \(<br>
+    bash$ echo -e 'the caracter \( is hard\nto find' | grep '\\('<br>
+    the caracter \( is hard</tt></p>
+</blockquote>
+<p><img src="fleche.gif" width="40" height="30" align="absmiddle"> <a href="Exercices.html#exercice5" target="_self">Exercice 
+  5 </a></p>
+<p><img src="fleche.gif" width="40" height="30" align="absmiddle"> <a href="Exercices.html#exercice6" target="_self">Exercice 
+  6 </a></p>
+</body>
+</html>

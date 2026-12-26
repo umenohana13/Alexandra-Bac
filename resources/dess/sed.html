@@ -1,0 +1,408 @@
+<html>
+<head>
+<title>Untitled Document</title>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+</head>
+
+<body bgcolor="#FFFFFF" text="#000000">
+
+<p align="center"><font size="+4"><b><u>La commande sed</u></b></font></p>
+<hr>
+<p>Dans les chapitres pr&eacute;c&eacute;dents, on a appris &agrave; rechercher 
+  des expressions plus ou moins complexes dans un texte, &agrave; compter leur 
+  nombre, &agrave; les localiser dans le texte ... Mais aucune des commandes rencontr&eacute;es 
+  ne permettait de modifier le texte lui-m&ecirc;me.</p>
+<p>La commande <b>sed</b> est un programme qui analyse un fichier texte ligne 
+  par ligne et permet de le modifier (en rempla&ccedil;ant des expressions r&eacute;guli&egrave;res 
+  par exemple).</p>
+<hr>
+<a name="sed_rechremp"></a>
+<table width="75%" border="1" align="center">
+  <tr> 
+    <td bgcolor="#EEEEEE"> 
+      <h1 align="center">Rechercher et remplacer</h1>
+    </td>
+  </tr>
+</table>
+<hr>
+<h2><a name="sed_bases"></a>Les bases.</h2>
+<p>L'usage le plus courant de <b>sed</b> consiste &agrave; rechercher des instances 
+  d'une cha&icirc;ne de caract&egrave;res ou d'une expression r&eacute;guli&egrave;re 
+  et &agrave; les remplacer par une autre cha&icirc;ne ou par une expression d&eacute;pendant 
+  du motif initial.</p>
+<p>Par exemple :</p>
+<blockquote>
+  <p><tt>bash$ cat exemple_sed1<br>
+    Paris Paris<br>
+    New-York New-York<br>
+    tokyo Tokyo<br>
+    londre londre<br>
+    Le Caire Le Caire<br>
+    bash$ sed -e 's/Paris/Pekin/' &lt; exemple_sed1<br>
+    Pekin Paris<br>
+    New-York New-York<br>
+    tokyo Tokyo<br>
+    londre londre<br>
+    Le Caire Le Caire</tt></p>
+</blockquote>
+<p>Dans le fichier <tt>exemple_sed1</tt>, on a recherch&eacute; la cha&icirc;ne 
+  <tt>'Paris'</tt> que l'on a remplac&eacute;e (<b>substitute</b>, d'o&ugrave; 
+  le '<b>s</b>') par <tt>'Pekin'</tt>. L'<b>option -e</b> indique &agrave; sed 
+  que ce qui suit est un script (ou commande &agrave; ex&eacute;cuter).</p>
+<p>Un script de substitution est de la forme :</p>
+<blockquote>
+  <p><tt>'s/</tt><i>expr1</i><tt>/</tt><i>expr2</i><tt>/</tt><i>opt</i><tt>'</tt></p>
+</blockquote>
+<p>o&ugrave; '<i>expr1</i>' et '<i>expr2</i>' sont respectivement l'expression 
+  &agrave; rechercher et l'expression &agrave; substituer et '<i>opt</i>' est 
+  une &eacute;ventuelle option.</p>
+<p>La premi&egrave;re de ces options est l'<b>option 'g'</b> (pour <b>g</b>lobal). 
+  Dans l'exemple pr&eacute;c&eacute;dent, on peut constater que sans options, 
+  la commande sed recherche une expression, la remplace par une autre, puis s'arr&ecirc;te. 
+  L'option 'g' oblige sed &agrave; <i>rechercher toutes les occurrences d'une 
+  expression donn&eacute;e</i> et &agrave; les remplacer :</p>
+<blockquote>
+  <p><tt>bash$ sed -e 's/Paris/Pekin/g' &lt; exemple_sed1<br>
+    Pekin Pekin<br>
+    New-York New-York<br>
+    tokyo Tokyo<br>
+    londre londre<br>
+    Le Caire Le Caire</tt></p>
+</blockquote>
+<p>Une question importante est alors de bien comprendre <i>o&ugrave; recommence 
+  la recherche une fois qu'une substitution a &eacute;t&eacute; faite</i>. Si 
+  l'on consid&egrave;re, par exemple :</p>
+<blockquote>
+  <p><tt>bash$ echo 'baa' | sed 's/ba/ab/'<br>
+    aba</tt></p>
+</blockquote>
+<p>On peut se demander si, avec l'option 'g' et une fois la substitution effectu&eacute;e, 
+  la nouvelle occurrence de 'ba' sera ou non detect&eacute;e ... et la r&eacute;ponse 
+  est ... NON :</p>
+<blockquote>
+  <p><tt>bash$ echo 'baa' | sed 's/ba/ab/g'<br>
+    aba</tt></p>
+</blockquote>
+<p>En fait, <b>la recherche red&eacute;marre juste apr&egrave;s le motif qui a 
+  &eacute;t&eacute; trouv&eacute;</b>. </p>
+<p>En revanche, il est possible d'<b>effectuer plusieurs recherches successives</b> 
+  avec sed, pour cela, on pourrait bien s&ucirc;r employer la technique suivante 
+  :</p>
+<blockquote>
+  <p><tt>bash$ echo baa | sed -e 's/ba/ab/' | sed -e 's/ba/ab/'<br>
+    aab</tt></p>
+</blockquote>
+<p>Mais, il est possible de pr&eacute;ciser &agrave; la commande sed elle-m&ecirc;me 
+  qu'elle doit effectuer plusieurs subsitutions, tout simplement en mettant autant 
+  d'options -e que n&eacute;cessaire :</p>
+<blockquote>
+  <p><tt>bash$ echo baa | sed -e 's/ba/ab/' -e 's/ba/ab/'<br>
+    aab</tt></p>
+</blockquote>
+<p>Sed applique alors les r&egrave;gles une par une &agrave; chaque ligne de son 
+  entr&eacute;e. </p>
+<p>Enfin, pr&eacute;cisons qu'il est possible de fournir des <b>scripts &agrave; 
+  sed</b>, c'est-&agrave;-dire, des fichiers dans lesquels ont d&eacute;crit des 
+  commandes sed :</p>
+<blockquote> 
+  <p><tt>bash$ ls -la sed_script1<br>
+    -rw-r--r-- 1 bac bac 78 mar 4 08:38 sed_script1<br>
+    <br>
+    bash$ cat sed_script1<br>
+    # Voici notre premier exemple de script sed<br>
+    #<br>
+    s/Paris/Pekin/g<br>
+    s/tokyo/Tokyo/</tt></p>
+  <p><tt>bash$ sed -f sed_script1 &lt; exemple_sed1<br>
+    Pekin Pekin<br>
+    New-York New-York<br>
+    Tokyo Tokyo<br>
+    londre londre<br>
+    Le Caire Le Caire</tt></p>
+</blockquote>
+<p>L'<b>option -f</b> indique &agrave; sed que ce qui suit est le <i>nom d'un 
+  fichier script</i> qu'il doit utiliser.</p>
+<h2><a name="sed_regexp"></a>Utiliser des expressions r&eacute;guli&egrave;res 
+  avec sed.</h2>
+<p>Le motif que l'on recherche avec sed peut, comme dans les exemples pr&eacute;c&eacute;dents, 
+  &ecirc;tre une cha&icirc;ne de caract&egrave;res, mais bien souvent, l'utilisateur 
+  souhaitera une plus grande expressivit&eacute; (et voudra rechercher des expressions 
+  plus complexes). Comme c'&eacute;tait le cas pour grep, on utilisera alors des 
+  <b>expressions r&eacute;guli&egrave;res</b> dont la syntaxe est exactement la 
+  m&ecirc;me que celle utilis&eacute;es avec grep. Cependant, comme nous allons 
+  le voir, <b>il va falloir &ecirc;tre un peu plus rigoureux</b> sur leur utilisation 
+  : ici on ne se contente pas de rechercher des occurrences mais on va <i>remplacer 
+  certains motifs par d'autres</i>.</p>
+<p>Revenons &agrave; notre fichier d'exemple. Si l'on souhaite remplacer tous 
+  les noms de villes commen&ccedil;ant par une majuscule par <tt>X</tt>, on pourrait 
+  &ecirc;tre tent&eacute;s d'&eacute;crire :</p>
+<blockquote> 
+  <p><tt>bash$ cat exemple_sed1<br>
+    Paris Paris<br>
+    New-York New-York<br>
+    tokyo Tokyo<br>
+    londre londre<br>
+    Le Caire Le Caire<br>
+    BANGKOK BANGKOK<br>
+    <br>
+    bash$ sed -e 's/\&lt;[A-Z]/X/g' exemple_sed1<br>
+    Xaris Xaris<br>
+    Xew-Xork Xew-Xork<br>
+    tokyo Xokyo<br>
+    londre londre<br>
+    Xe Xaire Xe Xaire<br>
+    XXXXXXX XXXXXXX</tt></p>
+</blockquote>
+<p>Comme on peut le constater, <b>seul le motif qui a &eacute;t&eacute; reconnu 
+  est remplac&eacute;</b> par cons&eacute;quent, il va falloir <i>&ecirc;tre tr&egrave;s 
+  pr&eacute;cis sur la description du motif recherch&eacute;</i>.</p>
+<p>Dans l'exemple pr&eacute;c&eacute;dent, la bonne solution sera :</p>
+<blockquote>
+  <p><tt>bash$ sed -e 's/\&lt;[A-Z][a-zA-Z]*/X/g' exemple_sed1<br>
+    X X<br>
+    X-X X-X<br>
+    tokyo X<br>
+    londre londre<br>
+    X X X X<br>
+    X X</tt></p>
+</blockquote>
+<p>On pourra utiliser toutes les constructions d'expressions r&eacute;guli&egrave;res 
+  d&eacute;crites dans <a href="rech_donn.html#Rech_regexp" target="mainFrame">rechercher 
+  des expressions r&eacute;guli&egrave;res</a>, et en particulier, <b>la sauvegarde 
+  et la restitution de motifs</b> (les registres utilis&eacute;s pourront en particulier 
+  &ecirc;tre rappel&eacute;s lors de la substitution).</p>
+<p>Ainsi, si l'on souhaite recherche toutes les lignes qui contiennent deux fois 
+  la m&ecirc;me ville et les remplacer par X, on peut essayer :</p>
+<blockquote> 
+  <p><tt>bash$ sed -e 's/\([a-zA-Z]*\) \1$/X/g' exemple_sed1<br>
+    X<br>
+    New-York New-York<br>
+    tokyo Tokyo<br>
+    X<br>
+    Le Caire Le Caire<br>
+    X </tt></p>
+</blockquote>
+<p>ou mieux :</p>
+<blockquote>
+  <p><tt>bash$ sed -e 's/\(.*\) \1$/X/g' exemple_sed1<br>
+    X<br>
+    X<br>
+    tokyo Tokyo<br>
+    X<br>
+    X<br>
+    X</tt></p>
+</blockquote>
+<p>Par ailleurs, il est possible d'utiliser le motif sauvegard&eacute; dans la 
+  substitution :</p>
+<blockquote> 
+  <p><tt>bash$ sed -e 's/\(.*\) \1$/Matching : \1/g' exemple_sed1<br>
+    Matching : Paris<br>
+    Matching : New-York<br>
+    tokyo Tokyo<br>
+    Matching : londre<br>
+    Matching : Le Caire<br>
+    Matching : BANGKOK</tt></p>
+</blockquote>
+<hr>
+<a name="sed_autrescommandes"></a>
+<table width="75%" border="1" align="center">
+  <tr> 
+    <td bgcolor="#EEEEEE"> 
+      <h1 align="center">Autres commandes sed</h1>
+    </td>
+  </tr>
+</table>
+<hr>
+<p>Dans cette partie, nous allons d&eacute;crire bri&egrave;vement les autres 
+  commandes sed, &agrave; savoir :</p>
+<ul>
+  <li>ajouter de nouvelles lignes de texte</li>
+  <li>ins&eacute;rer de nouvelles lignes de texte</li>
+  <li>modifier des lignes</li>
+  <li>supprimer des lignes</li>
+  <li>substituer des caract&egrave;res</li>
+</ul>
+<p>On notera que comme toutes ces commandes prendront leurs arguments sur la ligne 
+  suivante, il sera bien plus simple d'<b>utiliser des fichiers de script</b> 
+  (sinon, il faudrait taper d'odieuses lignes de commandes pleines de '<tt>\n</tt>' 
+  ...)</p>
+<hr>
+<h2><a name="sed_ajouter"></a>Ajouter des lignes.</h2>
+<p>La syntaxe du script permettant d'<b>ajouter les lignes</b> '<tt>Ligne1</tt>', 
+  '<tt>Ligne2</tt>' ... apr&egrave;s la ligne contenant <i>motif</i> est la suivante 
+  (on utilise la commande '<b>a</b>' pour <b>a</b>ppend) :</p>
+<blockquote>
+  <p><tt>/</tt><i>motif</i><tt>/a\<br>
+    Ligne1\<br>
+    Ligne2 ...</tt></p>
+</blockquote>
+<p>Par exemple :</p>
+<blockquote> 
+  <p><tt>bash$ ls -la ajout1<br>
+    -rwxr-xr-x 1 bac bac 63 Mar 4 11:07 ajout1*<br>
+    <br>
+    bash$ cat ajout1<br>
+    #! /bin/sed -f</tt></p>
+  <p><tt>/londre/a\<br>
+    Ligne1 a ajouter\<br>
+    Ligne2 a ajouter</tt></p>
+  <p><tt>bash$ ./ajout1 exemple_sed1<br>
+    Paris Paris<br>
+    New-York New-York<br>
+    tokyo Tokyo<br>
+    londre londre<br>
+    Ligne1 a ajouter<br>
+    Ligne2 a ajouter<br>
+    Le Caire Le Caire<br>
+    BANGKOK BANGKOK</tt></p>
+</blockquote>
+<p>On notera que, bien s&ucirc;r, cet ajout se fait <b>apr&egrave;s chaque occurrence 
+  de '<i>motif</i> '</b> :</p>
+<blockquote>
+  <p><tt>bash$ cat ajout2<br>
+    #! /bin/sed -f</tt></p>
+  <p><tt>/\&lt;[lP]/a\<br>
+    Ligne1 a ajouter\<br>
+    Ligne2 a ajouter</tt></p>
+  <p><tt>bash$ ./ajout2 exemple_sed1<br>
+    Paris Paris<br>
+    Ligne1 a ajouter<br>
+    Ligne2 a ajouter<br>
+    New-York New-York<br>
+    tokyo Tokyo<br>
+    londre londre<br>
+    Ligne1 a ajouter<br>
+    Ligne2 a ajouter<br>
+    Le Caire Le Caire<br>
+    BANGKOK BANGKOK</tt></p>
+</blockquote>
+<h2><a name="sed_inserer"></a>Ins&eacute;rer des lignes.</h2>
+<p>L'insertion et l'ajout diff&egrave;rent en cela que l'<b>insertion se fait 
+  avant la ligne contenant le <i>motif</i></b><i>.</i> Pour cela, on utilise la 
+  commande '<b>i</b>' (pour <b>i</b>nsert) :</p>
+<blockquote>
+  <p><tt>/</tt><i>motif</i><tt>/i\<br>
+    Ligne1\<br>
+    Ligne2 ...</tt></p>
+</blockquote>
+<p>Ainsi :</p>
+<blockquote>
+  <p><tt>bash$ cat inser<br>
+    #! /bin/sed -f</tt></p>
+  <p><tt>/londre/i\<br>
+    Ligne1 a ajouter\<br>
+    Ligne2 a ajouter</tt></p>
+  <p><tt>bash$ ./inser exemple_sed1<br>
+    Paris Paris<br>
+    New-York New-York<br>
+    tokyo Tokyo<br>
+    Ligne1 a ajouter<br>
+    Ligne2 a ajouter<br>
+    londre londre<br>
+    Le Caire Le Caire<br>
+    BANGKOK BANGKOK</tt></p>
+</blockquote>
+<h2><a name="sed_modifier"></a>Changer des lignes.</h2>
+<p>On peut <b>changer enti&egrave;rement une ligne contenant un motif</b> en utilisant 
+  la commande '<b>c</b>' (pour <b>c</b>hange) :</p>
+<blockquote> 
+  <p><tt>/</tt><i>motif</i><tt>/c\<br>
+    Ligne1\<br>
+    Ligne2 ...</tt></p>
+</blockquote>
+<p>Par exemple :</p>
+<blockquote>
+  <p><tt>bash$ cat change<br>
+    #! /bin/sed -f</tt></p>
+  <p><tt>/londre/c\<br>
+    Ligne1 a ajouter\<br>
+    Ligne2 a ajouter</tt></p>
+  <p><tt>bash$ ./change exemple_sed1<br>
+    Paris Paris<br>
+    New-York New-York<br>
+    tokyo Tokyo<br>
+    Ligne1 a ajouter<br>
+    Ligne2 a ajouter<br>
+    Le Caire Le Caire<br>
+    BANGKOK BANGKOK</tt></p>
+</blockquote>
+<h2><a name="sed_supprimer"></a>Supprimer des lignes.</h2>
+<p>De m&ecirc;me, on peut <b>supprimer une ligne contenant un motif</b> en utilisant 
+  la commande '<b>d</b>' (pour <b>d</b>elete) :</p>
+<blockquote>
+  <p><tt>/</tt><i>motif</i><tt>/d</tt></p>
+</blockquote>
+<p>Par exemple :</p>
+<blockquote>
+  <p><tt>bash$ sed -e '/londre/d' exemple_sed1<br>
+    Paris Paris<br>
+    New-York New-York<br>
+    tokyo Tokyo<br>
+    Le Caire Le Caire<br>
+    BANGKOK BANGKOK</tt></p>
+</blockquote>
+<p>ou :</p>
+<blockquote>
+  <p><tt>bash$ cat delete<br>
+    #! /bin/sed -f</tt></p>
+  <p><tt>/londre/d</tt></p>
+  <p><tt>bash$ ./delete exemple_sed1<br>
+    Paris Paris<br>
+    New-York New-York<br>
+    tokyo Tokyo<br>
+    Le Caire Le Caire<br>
+    BANGKOK BANGKOK</tt></p>
+</blockquote>
+<h2><a name="sed_substituer"></a>Substituer des caract&egrave;res.</h2>
+<p>Il est &eacute;galement possible de remplacer des caract&egrave;res dans un 
+  texte entier en utilisant la commande '<b>y</b>' :</p>
+<blockquote>
+  <p><tt>bash$ sed -e 'y/aiueo/AIUEO/' exemple_sed1<br>
+    PArIs PArIs<br>
+    NEw-YOrk NEw-YOrk<br>
+    tOkyO TOkyO<br>
+    lOndrE lOndrE<br>
+    LE CAIrE LE CAIrE<br>
+    BANGKOK BANGKOK</tt></p>
+</blockquote>
+<p>Les caract&egrave;res '<tt>a</tt>', '<tt>i</tt>', '<tt>u</tt>', '<tt>e</tt>' 
+  et '<tt>o</tt>' sont respectivement remplac&eacute;s par '<tt>A</tt>', '<tt>I</tt>', 
+  '<tt>U</tt>', '<tt>E</tt>' et '<tt>O</tt>'. </p>
+<p>L'entr&eacute;e et la sortie de la commande 'y' doivent &ecirc;tre constitu&eacute;es 
+  de listes de caract&egrave;res (et non d'expressions r&eacute;guli&egrave;res) 
+  de m&ecirc;me longueur.</p>
+<h2><a name="sed_noligne"></a>Acc&eacute;der &agrave; une ligne particuli&egrave;re.</h2>
+<p><b>Acc&eacute;der &agrave; une ligne particuli&egrave;re</b> en <tt>sed</tt> 
+  est tr&egrave;s simple : il suffit pour cela d'en pr&eacute;ciser le num&eacute;ro 
+  !</p>
+<p>Par exemple :</p>
+<blockquote>
+  <p><tt>bash$ cat sed_script2<br>
+    #! /bin/sed -f<br>
+    #<br>
+    3a\<br>
+    LIGNE 1\<br>
+    LIGNE 2</tt></p>
+  <p><tt>bash$ ./sed_script2 exemple_sed1<br>
+    Paris Paris<br>
+    New-York New-York<br>
+    tokyo Tokyo<br>
+    LIGNE 1<br>
+    LIGNE 2<br>
+    londre londre<br>
+    Le Caire Le Caire<br>
+    BANGKOK BANGKOK</tt></p>
+</blockquote>
+<p>ou :</p>
+<blockquote> 
+  <p><tt>bash$ sed -e '3d' exemple_sed1<br>
+    Paris Paris<br>
+    New-York New-York<br>
+    londre londre<br>
+    Le Caire Le Caire<br>
+    BANGKOK BANGKOK</tt></p>
+</blockquote>
+<p><img src="fleche.gif" width="40" height="30" align="absmiddle"> <a href="Exercices.html#exercice7" target="_self">Exercice 
+  7 </a></p>
+</body>
+</html>
